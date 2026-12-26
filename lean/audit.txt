@@ -230,3 +230,56 @@ Halfspace.uncovered_seven : have a := ![4, 3, 2, 2, 2, 1, 1];
 'Halfspace.majority_on_ties_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Halfspace.majority_on_ties_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Halfspace.uncovered_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.homogeneous_mean_zero : ∀ (n : ℕ) (a : Fin n → ℝ), (Halfspace.Ex fun x => (Halfspace.lin a x).sign) = 0
+Halfspace.odd_majority_weight : ∀ (j : ℕ),
+  have a := fun x => 1;
+  (∀ (x : Halfspace.Cube (2 * j + 1)), Halfspace.lin a x ≠ 0) ∧
+    Halfspace.W a = ↑(2 * j + 1) * Halfspace.tieProb (2 * j) ^ 2
+Halfspace.odd_majority_limit : Filter.Tendsto (fun j => Halfspace.W fun x => 1) Filter.atTop (nhds (2 / Real.pi))
+Halfspace.even_majority_weight : ∀ (n : ℕ),
+  Even n → 2 ≤ n → (Halfspace.W fun x => 1) = ↑n * Halfspace.tieProb n ^ 2 ∧ ↑n * Halfspace.tieProb n ^ 2 < 2 / Real.pi
+Halfspace.even_majority_deficit : Filter.Tendsto
+  (fun j => ↑(2 * j) * (2 / Real.pi - ↑(2 * j) * Halfspace.tieProb (2 * j) ^ 2)) Filter.atTop (nhds (1 / Real.pi))
+Halfspace.odd_majority_decreasing : StrictAnti fun j => ↑(2 * j + 1) * Halfspace.tieProb (2 * j) ^ 2
+Halfspace.tie_gap_bounds : ∀ (n : ℕ),
+  Even n →
+    2 ≤ n → 1 / 2 < 2 / (Real.pi * Halfspace.tieProb n ^ 2) - ↑n ∧ 2 / (Real.pi * Halfspace.tieProb n ^ 2) - ↑n < 0.55
+Halfspace.tie_gap_limit : Filter.Tendsto (fun j => 2 / (Real.pi * Halfspace.tieProb (2 * j) ^ 2) - ↑(2 * j))
+  Filter.atTop (nhds (1 / 2))
+Halfspace.slice_deficit : ∀ (n : ℕ),
+  Even n →
+    2 ≤ n → ∀ (w : ℝ), (1 - 1 / (↑n - 1) ^ 2) / 2 ≤ w → 2 / Real.pi - 1 / ↑n ^ 2 ≤ Halfspace.tieProb n ^ 2 * (↑n + w)
+Halfspace.regular_dimension : ∀ (n : ℕ) (a : Fin n → ℝ),
+  ∑ i, a i ^ 2 = 1 → (∀ (i : Fin n), |a i| ≤ 1 / 3000) → 9000000 ≤ n
+Halfspace.large_dimension : ∀ (n : ℕ) (v : Option (Fin n) → ℝ) (σ : ℝ) (T : Finset (Option (Fin n))),
+  0 < σ → ∑ i ∈ T, v i ^ 2 = σ ^ 2 → (∀ i ∈ T, |v i| ≤ 1 / 45000000 * σ) → 45000000 ^ 2 ≤ n + 1
+Halfspace.unspecified_dimension : ∀ (c : ℝ),
+  0 < c →
+    ∃ N,
+      (∀ n ≤ N,
+          ∀ (a : Fin n → ℝ),
+            ∑ i, a i ^ 2 = 1 →
+              (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) → 2 / Real.pi + c * ∑ i, a i ^ 4 ≤ Halfspace.W a) →
+        (∀ (n : ℕ) (a : Fin n → ℝ),
+            ∑ i, a i ^ 2 = 1 →
+              (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) →
+                2 / Real.pi + min (c / 2) (1 / 10 ^ 7) * ∑ i, a i ^ 4 ≤ Halfspace.W a) ∧
+          ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+            b = 1 ∨ b = -1 →
+              have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+              2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.seven_weight : Halfspace.W ![4, 3, 2, 2, 2, 1, 1] = 173 / 256 ∧
+  2 / Real.pi < Halfspace.W ![4, 3, 2, 2, 2, 1, 1]
+'Halfspace.homogeneous_mean_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.odd_majority_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.odd_majority_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.even_majority_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.even_majority_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.odd_majority_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.tie_gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.tie_gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.slice_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.large_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.unspecified_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.seven_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

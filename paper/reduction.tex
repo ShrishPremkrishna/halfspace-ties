@@ -1,12 +1,12 @@
 \section{Reduction to bounded dimension}\label{sec:red}
 
-We prove Theorem~\ref{thm:red}. The plan is that of~\cite[Section~6]{DDS}: a head with a truncated or regular tail, and a regular tail replaced by equal coefficients. Let $q=\lceil1/c\rceil$ and $r=10^{40}(q+1)$, so that $n(c)=16r^{20}+r^8+1$. The second statement follows from the first one. Indeed, as in Section~\ref{sec:slice}, we may assume that there are no ties, and then $W^{\le1}(f)=W(a^*)$ with $a^*=(-s,a)$.
+We prove Theorem~\ref{thm:red}. Following~\cite[Section~6]{DDS}, we keep a head and either truncate the tail or replace it by equal coefficients. Let $q=\lceil1/c\rceil$ and $r=10^{40}(q+1)$, so that $n(c)=16r^{20}+r^8+1$. The second statement follows from the first one. Indeed, as in Section~\ref{sec:slice}, we may assume that there are no ties, and then $W^{\le1}(f)=W(a^*)$ with $a^*=(-s,a)$.
 
-Let $a$ be a unit vector in any dimension with $a\cdot x\ne0$ on the cube, and let $\beta=\sum a_i^4$. If $\max\abs{a_i}\le10^{-9}$, then Theorem~\ref{thm:cut} gives the surplus $10^{-7}\beta$. So we assume that $\max\abs{a_i}>10^{-9}$ and hence $\beta>10^{-36}$. We shall find a vector $a'$ in dimension at most $n(c)-1$ with
+Let $a$ be a unit vector in any dimension with $a\cdot x\ne0$ on the cube, and let $\beta=\sum a_i^4$. If $\max\abs{a_i}\le10^{-9}$, then Theorem~\ref{thm:cut} gives the surplus $10^{-7}\beta$. So we assume that $\max\abs{a_i}>10^{-9}$ and hence $\beta>10^{-36}$. Under~\eqref{eq:hyp} we shall prove
 \begin{equation}\label{eq:loss2}
- W(a)\ge W^*(a')-\frac{82}r,\qquad\sum_ia_i'^4\ge\beta-\frac1r,
+ \frac2\pi+c\beta\le W(a)+\frac{82}r+\frac cr .
 \end{equation}
-where $\abs{a'}\le1$ and $W^*(a')=W((a',\varepsilon))$ for all sufficiently small $\varepsilon>0$. The additional coordinate breaks the ties of~$a'$. Its own correlation is $\Pr(a'\cdot x=0)$, and its square is a part of~$W^*(a')$. The vector $(a',\varepsilon)$, after normalization, satisfies the assumption~\eqref{eq:hyp}. So
+For the comparison vectors $a'$ below, $\abs{a'}\le1$ and the dimension is at most $n(c)-1$. Write $W^*(a')=W(a')+\Pr(a'\cdot x=0)^2$. For all sufficiently small $\varepsilon>0$, this is $W((a',\varepsilon))$, since the added sign breaks ties and its correlation equals the tie probability. Applying~\eqref{eq:hyp} after normalization and using $\abs{a'}\le1$ gives $W^*(a')\ge 2/\pi+c\sum_i(a'_i)^4/(1+\varepsilon^2)^2$. Let $\varepsilon$ decrease to zero. From~\eqref{eq:loss2} it then follows that
 \[
  W(a)\ge\frac2\pi+c\Bigl(\beta-\frac1r\Bigr)-\frac{82}r\ge\frac2\pi+\frac c2\beta ,
 \]
@@ -20,14 +20,18 @@ If one block leads from the square sum $E$ to~$E'$, then each of its $16r^{18}$ 
 \step{A long head}
 Suppose that all $r^2$ blocks are completed, and let $E'$ be the square sum of the remaining tail. If $E_1\to E_1'$ is one of the blocks, then its first coordinate satisfies $\abs{a_i}>\sqrt{E_1}/r^4\ge4r\sqrt{E_1'}$. We change the sign $x_i$. This maps the event $\abs{a\cdot x}\le4r\sqrt{E_1'}$ to an event that is disjoint from it, since $a\cdot x$ changes by $2\abs{a_i}$, and which is contained in $\abs{a\cdot x}\le4r\sqrt{E_1}$. So the probability is at most half of that for~$E_1$. After $r^2$ blocks
 \[
- \Pr\bigl(\abs{a\cdot x}\le4r\sqrt{E'}\bigr)\le2^{-r^2}\le r^{-2} .
+ \Pr\bigl(\abs{a\cdot x}\le4r\sqrt{E'}\bigr)\le r^{-2} .
 \]
-Let $a'$ be the head. By Chebyshev's inequality the tail is larger than $r\sqrt{E'}$ with probability at most~$r^{-2}$. Outside these two events $a\cdot x$ and $a'\cdot x$ have the same sign. By the Cauchy--Schwarz inequality the vectors of correlations differ by at most a constant times $\frac1r$, and this gives the first inequality in~\eqref{eq:loss2}, with $14$ in place of $82$. The second one holds, since every remaining $a_i^2$ is at most~$E'\le\frac1r$, and so $\sum a_i^4\le\frac1r$ over the tail. If $E'=0$, there is nothing to do.
+Let $a'$ be the head. If $E'=0$ the head already gives the original form. Otherwise put $H=a'\cdot x$ and let $L$ be the tail sum. With the value zero on ties,
+\[
+(\sgn H-\sgn(H+L))^2\le4\one_{\abs{H+L}\le4r\sqrt{E'}}+4L^2/(r^2 E').
+\]
+Taking means gives at most $8/r^2$. This also bounds the squared probability of a tie in the head, since the original form is tie-free. Averaging first over the tail and using Cauchy--Schwarz gives $W(a')\le W(a)+2(3/r)$. Thus $W^*(a')\le W(a)+14/r$. Every remaining square is at most $E'\le1/r$, so the discarded fourth powers sum to at most $1/r$. Applying the finite gain proves~\eqref{eq:loss2} in this case.
 
 \step{A regular tail}
-Otherwise the process stops with a tail such that $a_i^2\le E/r^8$ for all its coordinates. If $E=0$, we are done. Let $E>0$. We replace the tail by $r^8$ coordinates $\sqrt E/r^4$. Together with the head this is~$a'$. The dimension is at most $16r^{20}+r^8$, and $\abs{a'}=1$. The second inequality in~\eqref{eq:loss2} holds as before.
+Otherwise the process stops with a tail such that $a_i^2\le E/r^8$ for all its coordinates. If $E=0$, we are done. Let $E>0$. We replace the tail by $r^8$ coordinates $\sqrt E/r^4$. Together with the head this is~$a'$. Its dimension is at most $16r^{20}+r^8$ and $\abs{a'}=1$. The discarded fourth powers sum to at most $1/r$, since each discarded square is at most $E/r^8$.
 
-For the first one we compare both tails with a normal variable. We divide by $\sqrt E$ and condition on the head. Then we have, for a shift $s$, the functions $\sgn(u\cdot y+s)$, where $u$ is one of the two normalized tails, with $\max\abs{u_i}\le d:=r^{-4}$. With $Q(s)=\E\abs{g+s}$ as in Section~\ref{sec:cut},
+To compare the weights we use the same Gaussian integral for both tails. We divide by $\sqrt E$ and condition on the head. Then we have, for a shift $s$, the functions $\sgn(u\cdot y+s)$, where $u$ is one of the two normalized tails, with $\max\abs{u_i}\le d:=r^{-4}$. With $Q(s)$ as in Section~\ref{sec:cut},
 \begin{equation}\label{eq:absQ}
  \bigl|\E\abs{u\cdot y+s}-Q(s)\bigr|\le3d
 \end{equation}
@@ -35,10 +39,10 @@ by~\cite[Lemma~9.1]{P1}. The mean sign $\E\sgn(u\cdot y+s)$ lies between the dif
 \begin{equation}\label{eq:signQ}
  \bigl|\E\sgn(u\cdot y+s)-Q'(s)\bigr|\le\frac7{r^2} ,
 \end{equation}
-for either value on ties. So for the two tails the mean signs, given the head, differ by at most $14/r^2$. By Bessel's inequality the correlations with all bits of the head together, for $a$ and for~$a'$, differ by at most $14/r^2$ in norm. This holds for any number of bits in the head.
+for any value in $[-1,1]$ on ties. The conditional mean signs of the two tails differ by at most $14/r^2\le14/r$. By Cauchy--Schwarz the squared norm of the new head correlations is at most the old one plus $28/r$.
 
 For the bits of the tail we use only the component of the vector of correlations in the direction of~$u$. For $a$ this gives a lower bound of the weight, and for $a'$ it is the full vector, because the new coefficients are equal. Given the head, this component is
 \[
  \E(u\cdot y)\sgn(u\cdot y+s)=\E\abs{u\cdot y+s}-s\,\E\sgn(u\cdot y+s) .
 \]
-For $\abs s\le r$ the bounds~\eqref{eq:absQ} and~\eqref{eq:signQ} show that for the two tails it differs by at most $6r^{-4}+14r^{-1}\le\frac{20}r$. For $\abs s>r$ the sign is constant except with probability at most $r^{-2}$, and both components are at most $\frac2r$ in absolute value. All vectors of correlations have norm at most~$1$. So the squares differ by at most $\frac{28}{r^2}$ for the bits of the head and by at most $\frac{40}r$ for the component along the tail. By~\eqref{eq:signQ} for both values on ties, $\Pr(a'\cdot x=0)\le\frac7{r^2}$. The sum of the losses is less than $\frac{82}r$. This proves~\eqref{eq:loss2} and Theorem~\ref{thm:red}.\qed
+For $\abs s\le r$ the bounds~\eqref{eq:absQ} and~\eqref{eq:signQ} show that for the two tails it differs by at most $6r^{-4}+14r^{-1}\le\frac{20}r$. For $\abs s>r$, put $Y=u\cdot y$. Since $\E Y=0$ and $\abs{Y(\sgn(Y+s)-\sgn s)}\le2Y^2/r$, both components have magnitude at most $2/r$. After averaging over the head the two components still differ by at most $20/r$ and each has magnitude at most one. The squared norm of the new tail correlations is therefore at most the old one plus $40/r$. Comparing the mean signs with values $0$ and $1$ on ties in~\eqref{eq:signQ} bounds $\Pr(a'\cdot x=0)$ by $14/r^2$, so its square is at most $14/r$. Thus $W^*(a')\le W(a)+82/r$. Applying the finite gain to the retained fourth powers and bounding the discarded fourth powers by $1/r$ proves~\eqref{eq:loss2} and Theorem~\ref{thm:red}.\qed

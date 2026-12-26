@@ -7,6 +7,7 @@ import Half.YMain
 import Half.Remarks
 import Half.Examples
 import Half.RemarksTies
+import Half.RemarksText
 import Half.HeadMain
 import Half.HeadRemarks
 import Half.HeadExplicit
@@ -82,3 +83,29 @@ import Half.HeadExplicit
 #print axioms Halfspace.majority_on_ties_limit
 #print axioms Halfspace.majority_on_ties_excess
 #print axioms Halfspace.uncovered_seven
+#check @Halfspace.homogeneous_mean_zero
+#check @Halfspace.odd_majority_weight
+#check @Halfspace.odd_majority_limit
+#check @Halfspace.even_majority_weight
+#check @Halfspace.even_majority_deficit
+#check @Halfspace.odd_majority_decreasing
+#check @Halfspace.tie_gap_bounds
+#check @Halfspace.tie_gap_limit
+#check @Halfspace.slice_deficit
+#check @Halfspace.regular_dimension
+#check @Halfspace.large_dimension
+#check @Halfspace.unspecified_dimension
+#check @Halfspace.seven_weight
+#print axioms Halfspace.homogeneous_mean_zero
+#print axioms Halfspace.odd_majority_weight
+#print axioms Halfspace.odd_majority_limit
+#print axioms Halfspace.even_majority_weight
+#print axioms Halfspace.even_majority_deficit
+#print axioms Halfspace.odd_majority_decreasing
+#print axioms Halfspace.tie_gap_bounds
+#print axioms Halfspace.tie_gap_limit
+#print axioms Halfspace.slice_deficit
+#print axioms Halfspace.regular_dimension
+#print axioms Halfspace.large_dimension
+#print axioms Halfspace.unspecified_dimension
+#print axioms Halfspace.seven_weight

@@ -1,6 +1,7 @@
+\raggedbottom
 \section{Formal verification}\label{sec:lean}
 
-All theorems of Section~\ref{sec:intro} and Corollary~\ref{cor:block} have been proved in Lean~4~\cite{Lean}, version 4.37.0-rc2, with the library mathlib~\cite{mathlib} at commit \texttt{0c200c9b54}. The source is distributed with this paper. It contains the formal proof of~\cite{P1}, which it uses. For example, Theorem~\ref{thm:maj} is stated as follows.
+The theorems, corollary and quantitative remarks of Section~\ref{sec:intro} have been proved in Lean~4~\cite{Lean}, version 4.37.0-rc2, with the library mathlib~\cite{mathlib} at commit \texttt{0c200c9b54}. The source is distributed with this paper. It contains the formal proof of~\cite{P1}, which it uses. For example, Theorem~\ref{thm:maj} is stated as follows.
 {\small
 \begin{alltt}
 theorem flat\_threshold \{m : \(\mathbb{N}\)\} (a : Fin m \(\to\) \(\mathbb{R}\)) (s b : \(\mathbb{R}\)) (k : Option (Fin m) \(\to\) \(\mathbb{R}\))
@@ -14,7 +15,7 @@ theorem flat\_threshold \{m : \(\mathbb{N}\)\} (a : Fin m \(\to\) \(\mathbb{R}\)
     2 / \(\pi\) < (Ex f)\^{}2 + \(\sum\) i, (Ex fun x => f x * sg (x i))\^{}2
 \end{alltt}
 }
-\noindent Here \texttt{Cube m} is \texttt{Fin m $\to$ Bool}, \texttt{sg} maps \texttt{true} to $1$ and \texttt{false} to~$-1$, \texttt{lin a x} is $a\cdot x$, and \texttt{Ex} is the mean over the cube. The index \texttt{none} stands for the constant~$k_0$. These four functions, together with \texttt{W a} for $W(a)$, \texttt{tieProb n} for~$p_n$
+\noindent Here \texttt{Cube m} is \texttt{Fin m $\to$ Bool}, \texttt{sg} maps \texttt{true} to $1$ and \texttt{false} to~$-1$, \texttt{lin a x} is $a\cdot x$, and \texttt{Ex} is the mean over the cube. The index \texttt{none} stands for the constant~$k_0$. These four functions, together with \texttt{W a} for $W(a)$, \texttt{tieProb n} for the central binomial mass $p_n$ at even integers
 \ifreduction and \texttt{dimBound} for the number~\eqref{eq:nc},\fi{}
 are all the definitions that a reader has to check.
 
@@ -33,18 +34,26 @@ the examples after it & \texttt{\bigexname} & \texttt{ZaLarge}\\
 \ifreduction
 Theorem~\ref{thm:red} & \texttt{bounded\_dimension\_reduction} & \texttt{RMain}\\
 \fi
-Equation~\eqref{eq:zero} & \texttt{majority\_even} & \texttt{Examples}\\
+Symmetry & \texttt{homogeneous\_mean\_zero} & \texttt{RemarksText}\\
+Odd majority & \texttt{odd\_majority\_weight} & \texttt{RemarksText}\\
+\quad limit and strict decrease & \texttt{odd\_majority\_limit}, \texttt{odd\_majority\_decreasing} & \texttt{RemarksText}\\
+Equation~\eqref{eq:zero} and its deficit & \texttt{even\_majority\_weight}, \texttt{even\_majority\_deficit} & \texttt{RemarksText}\\
+Target in~\eqref{eq:need} & \texttt{tie\_gap\_bounds}, \texttt{tie\_gap\_limit} & \texttt{RemarksText}\\
+Slice error bound & \texttt{slice\_deficit} & \texttt{RemarksText}\\
 the remark after~\eqref{eq:need}: the weight & \texttt{majority\_on\_ties} & \texttt{RemarksTies}\\
 \quad its limit $q\to\infty$ & \texttt{majority\_on\_ties\_limit} & \texttt{RemarksTies}\\
 \quad its limit $n\to\infty$ & \texttt{majority\_on\_ties\_excess} & \texttt{RemarksTies}\\
-the example of dimension $7$ & \texttt{uncovered\_seven} & \texttt{RemarksTies}\\
+The seven-bit example & \texttt{uncovered\_seven} & \texttt{RemarksTies}\\
+\quad exact weight & \texttt{seven\_weight} & \texttt{RemarksText}\\
+Minimum dimensions & \texttt{regular\_dimension}, \texttt{large\_dimension} & \texttt{RemarksText}\\
+\ifreduction Unspecified dimension & \texttt{unspecified\_dimension} & \texttt{RemarksText}\\ \fi
 \bottomrule
 \end{tabular}
 \end{center}
 
-The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). No result from the literature is assumed, and \texttt{native\_decide} is not used. A script builds everything from the sources and compares definitions, statements and axioms with recorded ones. Two independent proof checkers, \texttt{con-leche} and \texttt{nanoda}, accept the main theorems, with everything that they use from mathlib. The first one also compares the statements with a file that uses mathlib alone. As a control, it has to refuse changed statements.
+The proofs use the three standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). No result from the literature is assumed, and \texttt{native\_decide} is not used. A script builds everything from the sources and compares definitions, statements and axioms with recorded ones. Two independent proof checkers, \texttt{con-leche} and \texttt{nanoda}, accept the main theorems, with everything that they use from mathlib. The first compares 34 statements with a file that imports mathlib alone. All eleven comparisons with deliberately altered statements fail.
 
-The text follows the formal proof. The order of some steps is different, constants in the text are sometimes rounded, and in Sections~\ref{sec:cut} and~\ref{sec:local} we describe estimates of integrals more briefly than the formal proof carries them out. The file \texttt{claims.md} lists the Lean theorems for all numbered statements. The following is not formal: all statements about the results of others and what follows from them, the size $\frac1{\pi n}$ of the deficit after~\eqref{eq:zero}, the monotonicity of $qp_{q-1}^2$ after~\eqref{eq:need}, the last row of Lemma~\ref{lem:pairs} beyond $n\ge12$ and $B=0.20$, the inequality $\le$ in~\eqref{eq:fold}, and the value $\frac{173}{256}$ for the example of dimension~$7$, which \texttt{check.py} computes.
+The file \texttt{claims.md} maps statements and intermediate calculations to their Lean proofs. The accounts of other authors' results and questions of priority are bibliographic. The scalar consequence of the slice estimate discussed in Section~\ref{sec:intro} is proved in \texttt{slice\_deficit}. The program \texttt{check.py} is an additional check of the arithmetic, the certificates and small examples.
 
 \section*{Note on AI assistance}
 AI systems found the proofs, wrote the Lean formalization and the programs, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). No person has checked the arguments. The literature search of 25 December 2026 covered arXiv, the AIRR catalogue, Hexagon, Zenodo, GitHub, citation lists and the general web, mostly in English. It was not exhaustive.

@@ -1,6 +1,6 @@
 \section{Majority: reduction to the slice}\label{sec:slice}
 
-Let $f$ and $K$ be as in Theorem~\ref{thm:maj}. Changing $s$ by a small amount in the direction given by~$b$ does not change~$f$ and removes the ties, so we may assume $a\cdot x\ne s$ on the cube. We add a bit $x_0$ and consider $x_0f(x_0x)=\sgn(a\cdot x-sx_0)$. Its degree-one coefficients are $\E f$ and $\E f(x)x_i$, and it agrees with the sign of $x_0K(x_0x)=k_0x_0+\sum k_ix_i$ where this is not zero. So we may assume that $s=k_0=0$. After reflections $k_i\in\{0,1\}$. We write $x\in\{-1,1\}^n$ for the $n\ge1$ bits with $k_i=1$ and $y\in\{-1,1\}^q$ for the other ones. Thus
+Let $f$ and $K$ be as in Theorem~\ref{thm:maj}. Replacing $s$ by $s-b\varepsilon$ for sufficiently small $\varepsilon>0$ preserves $f$ and removes all ties. We add a bit $x_0$ and consider $x_0f(x_0x)=\sgn(a\cdot x-sx_0)$. Its degree-one coefficients are $\E f$ and $\E f(x)x_i$, and it agrees with the sign of $x_0K(x_0x)=k_0x_0+\sum k_ix_i$ where this is not zero. So we may assume that $s=k_0=0$. After reflections $k_i\in\{0,1\}$. We write $x\in\{-1,1\}^n$ for the $n\ge1$ bits with $k_i=1$ and $y\in\{-1,1\}^q$ for the other ones. Thus
 \[
  f=\sgn V,\qquad V=a\cdot x+b\cdot y\ne0,\qquad f=\sgn(x_1+\dots+x_n)\ \text{ if }x_1+\dots+x_n\ne0 .
 \]
@@ -12,32 +12,38 @@ If $n$ is odd, then $f$ is the majority of the $x_i$, and $W^{\le1}(f)=np_{n-1}^
 Let $n\ge2$ be even and let $V=a\cdot x+b\cdot y$ have no zero on~$\Omega$. Then $\abs\chi^2>\mu_n^2$ with $\mu_n^2=\frac2{\pi p_n^2}-n$.
 \end{proposition}
 
-Here $\mu_2^2=\frac8\pi-2<0.5465$ and $\mu_4^2=\frac{128}{9\pi}-4<0.5271$. In general
+Here $p_2=1/2$ and $p_4=3/8$. Using $2/\pi<0.636625$ gives $\mu_2^2<0.5465$ and $\mu_4^2<0.54$. In general
 \begin{equation}\label{eq:wallis}
  \mu_n^2\le\frac12+\frac1{8n+4} .
 \end{equation}
-Indeed, let $R(t)=t+\frac12+\frac1{8t+4}$. By~\eqref{eq:pn} and since $(t+2)^2R(t)-(t+1)^2R(t+2)=\frac9{16(t+\frac12)(t+\frac52)}>0$, the numbers $R(t+2j)p_{t+2j}^2$ decrease in~$j$. Their limit is $\frac2\pi$, so that
+Indeed, let $R(t)=t+\frac12+\frac1{8t+4}$. For $t>1$ the recurrence~\eqref{eq:pn} and
+\[
+ (t+2)^2 R(t)-(t+1)^2R(t+2)=\frac9{16(t+\frac12)(t+\frac52)}
+\]
+give $R(t+2j)p_{t+2j}^2\le R(t)p_t^2$. For $s>1$, put $m=\lceil s\rceil$. The recurrence, starting from $p_2=1/2$ and $p_3=4/(3\pi)$, gives
+\[
+ \frac2\pi=(m+3)p_{m+2}p_{m+3}\le(s+4)p_s^2,
+\]
+since $p_t$ is nonincreasing. Consequently $R(t)p_t^2\ge(2/\pi)(t+2j)/(t+2j+4)$ for every $j\ge0$. Letting $j$ tend to infinity gives
 \begin{equation}\label{eq:R}
  R(t)\,p_t^2\ge\frac2\pi\qquad(\text{for real }t>1).
 \end{equation}
+
+For even $n$, the other Wallis bound $(n+1/2)p_n^2<2/\pi$ follows from the increasing sequence $(4j+1)p_{2j}^2$ with limit $4/\pi$ (see~\cite{P1}). Together with~\eqref{eq:wallis} it gives the bounds and limit in~\eqref{eq:need}, using the separate bound at $n=2$ for strictness. Since $np_n^2\to2/\pi$, multiplication by $np_n^2$ gives the deficit limit after~\eqref{eq:zero}. For odd $q$, the recurrence for the central binomial mass gives $(q+2)p_{q+1}^2<qp_{q-1}^2$.
 
 On $\Omega$ we may subtract a constant from all~$a_i$. Therefore we always assume $\sum a_i=0$. Then $(a,b)\ne0$, since $V$ has no zero, and we may also assume that $\abs a^2+\abs b^2=1$. We call such forms \emph{normalized}. We put $U=\abs a^2$.
 
 The following lemma is our tool to get a second direction from the ties of a first one. It is used on $\Omega$ and on cubes. Lemma~4 in~\cite{Er3} and (8.1) in~\cite{P1} are based on the same mechanism.
 
 \begin{lemma}\label{lem:two}
-Let $D=u\cdot X$ and $T=w\cdot X$ with orthonormal $u$ and~$w$, and let $V=\alpha D+\tau T$ with $\alpha\ge0$, $\tau>0$ and $\alpha^2+\tau^2=1$ have no zero. If $0\le\rho\le\alpha$, then
+Let $D=u\cdot X$ and $T=w\cdot X$ with orthonormal $u$ and~$w$, and let $V=\alpha D+\tau T$ with $\alpha\ge0$, $\tau>0$ and $\alpha^2+\tau^2=1$ have no zero. If $0\le\rho\le\alpha$, then with $\lambda=\sqrt{1-\rho^2}$ we have pointwise
 \[
- \abs{\chi(\sgn V)}\ge\rho\,\E\abs D+\sqrt{1-\rho^2}\;\E\bigl(\sgn(D)T+\abs T\one_{D=0}\bigr).
+\sgn(V)(\rho D+\lambda T)\ge\rho\abs D+\lambda\bigl(\sgn(D)T+\abs T\one_{D=0}\bigr).
 \]
 \end{lemma}
 
 \begin{proof}
-Let $\lambda=\sqrt{1-\rho^2}$. Then $\rho\tau\le\alpha\lambda$. We claim that pointwise
-\[
- \sgn(V)(\rho D+\lambda T)\ge\rho\abs D+\lambda\bigl(\sgn(D)T+\abs T\one_{D=0}\bigr).
-\]
-If $D=0$ or $\sgn V=\sgn D$, this is an equality. Otherwise we may assume $D>0>V$. Then $T<-\alpha D/\tau$, so $\lambda T\le-\rho D$, and the difference of the two sides is $-2(\rho D+\lambda T)\ge0$. The vector $\rho u+\lambda w$ has norm one.
+We have $\rho\tau\le\alpha\lambda$. If $D=0$ or $\sgn V=\sgn D$, the displayed pointwise inequality is an equality. Otherwise we may assume $D>0>V$. Then $T<-\alpha D/\tau$, so $\lambda T\le-\rho D$, and the difference of the two sides is $-2(\rho D+\lambda T)\ge0$. In the applications we average this inequality and test the correlations against the unit vector $\rho u+\lambda w$.
 \end{proof}
 
 \section{Two and four tied bits}\label{sec:small}
@@ -51,30 +57,35 @@ This is a weak form of~\cite[Theorem~4]{FW}, and the proof is a simplification o
 \begin{proof}
 Let $\abs v=1$ and $m_1=\E\abs{v\cdot x}$. We have $W(v)\ge m_1^2$ and $m_1\ge\max\abs{v_i}$.
 
-(a) \emph{If all $\abs{v_i}<1$, then $m_1\ge\sum_iv_i^2\,\kappa r(\abs{v_i})$ with the decreasing function $r(z)=\bigl(\frac{8+4z^2}{8+8z^2+3z^4}\bigr)^{1/2}$.} This is Haagerup's method~\cite{Haa}. We may assume $v_i\ne0$ for all~$i$. By the inequality of the weighted means, $\prod\abs{\cos(tv_i)}\le\sum v_i^2\abs{\cos(tv_i)}^{1/v_i^2}$. For real $\nu>1$ we have
+(a) \emph{If all $\abs{v_i}<1$, then $m_1\ge\sum_iv_i^2\,\kappa r(\abs{v_i})$ with the nonincreasing function on $z\ge0$ given by $r(z)=\bigl(\frac{8+4z^2}{8+8z^2+3z^4}\bigr)^{1/2}$.} This is Haagerup's method~\cite{Haa}. Omit zero entries from the sums with a reciprocal exponent. By the inequality of the weighted means, $\prod\abs{\cos(tv_i)}\le\sum v_i^2\abs{\cos(tv_i)}^{1/v_i^2}$. For real $\nu>1$ we have
 \begin{equation}\label{eq:fold}
- \frac2\pi\int_0^\infty\frac{1-\abs{\cos y}^\nu}{y^2}dy=\frac2\pi\int_0^{\pi/2}\frac{1-\cos^\nu y}{\sin^2y}dy=\nu p_\nu ,
+ \frac2\pi\int_0^\infty\frac{1-\abs{\cos y}^\nu}{y^2}\,dy
+ \ge\frac1\pi\int_0^\pi\frac{1-\abs{\cos y}^\nu}{\sin^2y}\,dy=\nu p_\nu .
 \end{equation}
-by the formula $\sum_{j\in\Z}(y+j\pi)^{-2}=\sin^{-2}y$ and by partial integration. With $\nu=v_i^{-2}$ we get from~\eqref{eq:int} and~\eqref{eq:R} that $m_1\ge\sum v_i^2\sqrt\nu\,p_\nu\ge\sum v_i^2\,\kappa(\nu/R(\nu))^{1/2}$, and $\nu/R(\nu)=r(\abs{v_i})^2$.
+Indeed, extend the integrand evenly and fold the line into periods of length $\pi$. The inequality uses $\sum_{j\in\Z}(y+j\pi)^{-2}\ge\sin^{-2}y$ for $0<y<\pi$, obtained by iterating the half-angle formula. The last equality follows by integration by parts against $-\cot y$. With $\nu=v_i^{-2}$ we get from~\eqref{eq:int} and~\eqref{eq:R} that $m_1\ge\sum v_i^2\sqrt\nu\,p_\nu\ge\sum v_i^2\,\kappa(\nu/R(\nu))^{1/2}$, and $\nu/R(\nu)=r(\abs{v_i})^2$.
 
 (b) \emph{If $i\ne j$, then $m_1\ge J(\abs{v_i},\abs{v_j})$ with $J(z,z')=\frac{z+z'}2+\frac1{2\sqrt2}\sqrt{1-2zz'}$.} We may assume $v_i,v_j\ge0$. If $x_i=x_j$, the conditional mean is at least $v_i+v_j$ by symmetry. If $x_i=-x_j$, then $v\cdot x$ is a Rademacher sum with a coefficient $v_i-v_j$ in place of these two, with square sum $1-2v_iv_j$, and~\eqref{eq:sz} applies.
 
 (c) \emph{If $\abs{v_i}+\abs{v_j}\ge1$ for some $i\ne j$, then $W(v)\ge0.75^2$.} Let $\sqrt2u$ be the pair at $i,j$ with $\sqrt2\,v\cdot u=\abs{v_i}+\abs{v_j}$. We write $v=\alpha u+\tau w$ with orthonormal $u$ and~$w$. Here $\alpha\ge\frac1{\sqrt2}$, and $\tau>0$, because $u\cdot x$ has zeros. We use Lemma~\ref{lem:two} with $\rho=\frac1{\sqrt2}$. We have $\E\abs D=\frac1{\sqrt2}$ and $\sgn D=D/\sqrt2$, so that $\E\sgn(D)T=0$. On the event $D=0$, which has probability $\frac12$, the two terms of $T$ at $i$ and $j$ are equal, because $w\cdot u=0$, and $T$ is a Rademacher sum with square sum $1+2w_i^2$. So $\E\abs T\one_{D=0}\ge\frac1{2\sqrt2}$ by~\eqref{eq:sz}, and the lower bound is $\frac12+\frac14$.
 
-Now let $z\ge z'$ be the two largest numbers $\abs{v_i}$. If $z\ge0.74$ we use $m_1\ge z$. If $z<0.5$, then $m_1\ge\kappa r(0.5)>0.7499$ by~(a). If $z+z'\ge1$ we use~(c). In the remaining case we use one of the rows
+Let $z$ be the largest $\abs{v_i}$. If $z\ge0.74$ use $m_1\ge z$. Otherwise there is at least one other coordinate since $\abs v=1$. Let $z'$ be the second largest magnitude. For $z\le0.5$ use $m_1\ge\kappa r(0.5)\ge0.74$ by (a), and for $z+z'\ge1$ use (c). In the remaining range choose a row with $l\le z\le h$:
 \begin{center}
 \small
-\begin{tabular}{@{}cccccc@{}}
+\begin{tabular}{@{}ccccc@{}}
 \toprule
-$l$ & $h$ & $t$ & $J(l,t)$ & $L\le\kappa r(h)$ & $L'\le\kappa r(t)$\\
+$l$ & $h$ & $t$ & $L\le\kappa r(h)$ & $L'\le\kappa r(t)$\\
 \midrule
-$0.50$ & $0.64$ & $0.47$ & $>0.742$ & $0.72171$ & $0.75529$\\
-$0.64$ & $0.70$ & $0.27$ & $>0.741$ & $0.70825$ & $0.78348$\\
-$0.70$ & $0.74$ & $0.16$ & $>0.741$ & $0.69892$ & $0.79279$\\
+$0.50$ & $0.64$ & $0.47$ & $0.7217$ & $0.7552$\\
+$0.64$ & $0.70$ & $0.27$ & $0.7082$ & $0.7834$\\
+$0.70$ & $0.74$ & $0.16$ & $0.6989$ & $0.7927$\\
 \bottomrule
 \end{tabular}
 \end{center}
-with $l\le z\le h$. If $z'\ge t$, then $m_1\ge J(z,z')\ge J(l,t)$, because $J$ increases in both variables where $z+z'\le1$. If $z'<t$, then by~(a) $m_1\ge z^2L+(1-z^2)L'\ge h^2L+(1-h^2)L'>0.741$.
+For each row $h^2L+(1-h^2)L'\ge0.74$ and $8(0.74-(l+t)/2)^2\le1-2lt$. If $z'\le t$, (a) gives $m_1\ge z^2L+(1-z^2)L'\ge0.74$. Otherwise the latter quadratic inequality holds also at $(z,z')$. Indeed, write $F(x,y)=1-2xy-8(0.74-(x+y)/2)^2$. For $0\le x'\le x\le0.74$, $0\le y\le0.74$ and $x+y\le1$,
+\[
+ F(x,y)-F(x',y)=(x-x')\bigl(5.92-2(x+y)-2(x'+y)-2y\bigr)\ge0.
+\]
+Apply this in both arguments. Thus (b) gives $m_1\ge J(z,z')\ge0.74$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:slice} for $n=2$ and $n=4$]
@@ -94,7 +105,7 @@ For $i\ne j$ we apply Lemma~\ref{lem:cube} to the vector $(\frac{t_i+t_j}2,\frac
 \[
  \abs\chi^2\ge0.5476+\frac19\sum_im_i^2-\frac1{36}\sum_{i<j}\abs{v_i-v_j}^2 .
 \]
-If $0\le t_i\le t_j$, then $v_i-v_j$ is the vector of the correlations of $\sgn(b\cdot y)\one_{t_i<\abs{b\cdot y}<t_j}$ with~$y$. Its squared norm is at most the probability of this event, which is $m_j-m_i$. The sum of the three numbers $\abs{v_i-v_j}^2$ is therefore at most $2(\max m_i-\min m_i)\le2M$ with $M=\max m_i$. Since $\frac19M^2-\frac1{18}M\ge-\frac1{144}$, we get $\abs\chi^2\ge0.5476-\frac1{144}>0.54>\mu_4^2$.
+For $0\le t_i\le t_j$, take the odd parts of the two signs in $y$. Their correlations are unchanged. The mean square of their difference is at most $m_j-m_i$ by monotonicity of the sign, so $\abs{v_i-v_j}^2\le m_j-m_i$. Since $m_i\ge0$, we have $\sum_{i<j}\abs{m_i-m_j}\le4\sum_i m_i^2+1/4$ by completing squares. Thus $\abs\chi^2\ge0.5476-1/144>0.54>\mu_4^2$.
 \end{proof}
 
 \section{Moments and pairs on the slice}
@@ -129,7 +140,7 @@ The last inequality follows from $\abs V-\abs{V'}\le\sgn(V)(V-V')$. It is the in
 \begin{equation}\label{eq:third}
  \E\abs V^3\le2m+\frac2n\E\abs VA^2 .
 \end{equation}
-For $b=0$ and general $\abs a^2=U$ the same computation gives $\E\abs A^3\le2U\E\abs A+\frac2n\E\abs A^3$, so $\E\abs A^3\le\frac{2nU}{n-2}\E\abs A$. In order to use this in~\eqref{eq:third}, let $g(t)=\E_y\max(t,\abs{b\cdot y})$ for $t\ge0$. Then $\E_y\abs V=g(\abs A)$, and $g(t)/t$ is nonincreasing. So $(t^2-t'^2)(t'g(t)-tg(t'))\le0$ for all $t,t'\ge0$. We insert independent copies of $\abs A$ for $t$ and~$t'$ and take the mean. The result is $\E\abs VA^2\cdot\E\abs A\le m\,\E\abs A^3\le\frac{2nU}{n-2}\,m\,\E\abs A$. So $\E\abs VA^2\le\frac{2nU}{n-2}m$, also if $A=0$, and~\eqref{eq:third} gives $\E\abs V^3\le d^2m$.
+For $b=0$ and general $\abs a^2=U$ the same computation gives $\E\abs A^3\le2U\E\abs A+\frac2n\E\abs A^3$, so $\E\abs A^3\le\frac{2nU}{n-2}\E\abs A$. In order to use this in~\eqref{eq:third}, let $g(t)=\E_y\max(t,\abs{b\cdot y})$ for $t\ge0$. Then $\E_y\abs V=g(\abs A)$, and $t'g(t)\le tg(t')$ for $0\le t'\le t$. So $(t^2-t'^2)(t'g(t)-tg(t'))\le0$ for all $t,t'\ge0$. We insert independent copies of $\abs A$ for $t$ and~$t'$ and take the mean. The result is $\E\abs VA^2\cdot\E\abs A\le m\,\E\abs A^3\le\frac{2nU}{n-2}\,m\,\E\abs A$. So $\E\abs VA^2\le\frac{2nU}{n-2}m$, also if $A=0$, and~\eqref{eq:third} gives $\E\abs V^3\le d^2m$.
 
 (ii) By the Cauchy--Schwarz inequality $(\E V^2)^2\le m\,\E\abs V^3\le d^2m^2$. The claim follows from
 \[
@@ -150,7 +161,7 @@ Hence $(1-\frac3n)\E A^4\le3Uz-\frac{8U^2}{n-1}=3(1-\frac3n)z^2-\frac{2(n-4)}{n^
 Now we show that $\abs\chi$ is large if the projection of the coefficient vector to a pair is large. Let $e$ be a pair, where the two bits can be of either kind, and let $Pe$ be the vector that we obtain if we subtract from the entries of $e$ at the bits $x_i$ their mean. On $\Omega$ we have $Pe\cdot X=e\cdot X\in\{0,\pm2\}$.
 
 \begin{lemma}\label{lem:pairs}
-Let $n\ge6$, let $V$ be normalized without zeros, with coefficient vector $v=(a,b)$, and let $e$ be a pair with $v\cdot e\ge\rho\abs{Pe}$, where $0\le\rho<1$. Then $\abs\chi\ge\rho A+\sqrt{1-\rho^2}\,B$ with the following $A$ and~$B$. The last row is used only for $n\ge12$.
+Let $n\ge6$, let $V$ be normalized without zeros, with coefficient vector $v=(a,b)$, and let $e$ be a pair with $v\cdot e\ge\rho\abs{Pe}$, where $0\le\rho<1$. Then $\abs\chi\ge\rho A+\sqrt{1-\rho^2}\,B$ with the following $A$ and~$B$. The fourth row requires $n\ge12$.
 \begin{center}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -160,14 +171,14 @@ bits of $e$ & $\abs{Pe}^2$ & $A$ & $B$\\
 $y_i,\,y_j$ & $2$ & $1/\sqrt2$ & $\frac12m_0(n)$\\
 $x_i,\,x_j$, equal signs & $2-\frac4n$ & $m_0(n)$ & $\frac n{2(n-1)}m_0(n-2)$\\
 $x_i,\,y_j$ & $2-\frac1n$ & $(2-\frac1n)^{-1/2}$ & $\frac12m_0(n)-\frac1{2(n-1)}$\\
-$x_i,\,x_j$, opposite signs & $2$ & $\frac n{\sqrt2(n-1)}$ & $\frac{n-4}{2(n-1)}m_0(n-2)$\\
+$x_i,\,x_j$, opposite signs, $n\ge12$ & $2$ & $\frac n{\sqrt2(n-1)}$ & $0.20$\\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{lemma}
 
 \begin{proof}
-Let $u=Pe/\abs{Pe}$ and $v=\alpha u+\tau w$ with orthonormal $u$ and~$w$. Then $\alpha\ge\rho$, the entries of $w$ at the bits $x_i$ have the sum zero, and $\tau>0$, because $u\cdot X$ has zeros on~$\Omega$. We apply Lemma~\ref{lem:two} and show that $\E\abs D=A$ and $\E(\sgn(D)T+\abs T\one_{D=0})\ge B$, where $D=u\cdot X$ and $T=w\cdot X$. The value of $\E\abs D=2\Pr(e\cdot X\ne0)/\abs{Pe}$ follows from $\Pr(x_i\ne x_j)=\frac n{2(n-1)}$.
+Let $u=Pe/\abs{Pe}$ and $v=\alpha u+\tau w$ with orthonormal $u$ and~$w$. Then $\alpha\ge\rho$, the entries of $w$ at the bits $x_i$ have the sum zero, and $\tau>0$, because $u\cdot X$ has zeros on~$\Omega$. We apply Lemma~\ref{lem:two} and show that $\E\abs D\ge A$ and $\E(\sgn(D)T+\abs T\one_{D=0})\ge B$, where $D=u\cdot X$ and $T=w\cdot X$. The bounds on $\E\abs D=2\Pr(e\cdot X\ne0)/\abs{Pe}$ follow from $\Pr(x_i\ne x_j)=\frac n{2(n-1)}$.
 
 Since $\sgn D=\frac12e\cdot X=\frac12Pe\cdot X$ and $w\cdot Pe=0$, we obtain from~\eqref{eq:cov} that $\E\sgn(D)T$ is $\frac1{2(n-1)}$ times the part of $w\cdot Pe$ that belongs to the bits~$x_i$. This is $0$ if both bits of $e$ are of the same kind. In the third row it is at least $-\frac1{2(n-1)}$. It remains to show that $\E\abs T\one_{D=0}$ is at least $B$, and in the third row at least $\frac12m_0(n)$. In the first three rows the two terms of $T$ at the bits of $e$ are equal on the event $D=0$.
 
@@ -177,7 +188,7 @@ Since $\sgn D=\frac12e\cdot X=\frac12Pe\cdot X$ and $w\cdot Pe=0$, we obtain fro
 
 \emph{Third row.} After a reflection the event is $y_j=x_i$, and the two coefficients of $w$ have the same value~$c$. Given the event, $x$ is still uniform on~$S$. The coefficient at $x_i$ is now $2c$. Subtracting the mean $\frac cn$ from the coefficients of $x$ leaves a vector of squared norm $1+2c^2-\frac{c^2}n\ge1$.
 
-\emph{Fourth row.} Here $w_i=w_j=c$, and the event is $x_i=x_j$. Let $h_n=\frac n2$. If $x_i\ne x_j$, consider the $h_n-1$ bits $x_l$ with $l\ne i$ and $x_l=x_i$. We exchange $x_j$ with each of them and add the results. With $w\cdot X=A_w+B_w$, where $A_w$ belongs to $x$ and $B_w$ to~$y$, we get
+\emph{Fourth row, $n\ge12$.} Here $w_i=w_j=c$, and the event is $x_i=x_j$. Let $h_n=\frac n2$. If $x_i\ne x_j$, consider the $h_n-1$ bits $x_l$ with $l\ne i$ and $x_l=x_i$. We exchange $x_j$ with each of them and add the results. With $w\cdot X=A_w+B_w$, where $A_w$ belongs to $x$ and $B_w$ to~$y$, we get
 \[
  \sum_{l\ne i,\,x_l=x_i}T\circ\tau_{jl}=(h_n-2)A_w+ncx_i+(h_n-1)B_w ,
 \]
@@ -189,7 +200,7 @@ On the right the terms of $A_w$ at $i$ and $j$ cancel. As in the second row, $x_
 \[
  (h_n-2)^2\Bigl(1-2c^2-\frac{4c^2}{n-2}\Bigr)+n^2c^2\ge(h_n-2)^2 .
 \]
-By Lemma~\ref{lem:mom} the right side is at least $\frac n{2(n-1)}m_0(n-2)(h_n-2)$. We divide by~$h_n$.
+By Lemma~\ref{lem:mom} the right side is at least $\frac n{2(n-1)}m_0(n-2)(h_n-2)$. Since $m_0(n-2)\ge0.70$, division by $h_n$ gives at least $0.70(n-4)/(2(n-1))\ge0.20$.
 \end{proof}
 
 The next lemma says what happens if Proposition~\ref{prop:slice} fails.
@@ -199,7 +210,7 @@ Let $n\ge6$, let $V$ be normalized without zeros, let $\abs\chi\le\mu_n$, and le
 \[
  \E\frac{\abs V}d\Bigl(\frac{\abs V}d-1\Bigr)^2\le\eta_n,\qquad\E\cos\frac{2\pi V}d\ge1-21.8\,\eta_n,\qquad\eta_n=\frac{n-1}n\mu_n^2-\frac{n-2}{2(n-1)} .
 \]
-Moreover $\eta_6<0.03249$, $\eta_8<0.02170$, $\eta_{10}<0.01622$, and $\eta_n<0.013$ for $n\ge12$.
+Moreover $\eta_6\le0.03249$, $\eta_8\le0.02170$, $\eta_{10}\le0.01622$, and $\eta_n<0.013$ for $n\ge12$.
 \end{lemma}
 
 \begin{proof}
@@ -211,7 +222,7 @@ where we expressed $U$ by~$d$ and completed the square. For the second inequalit
 \begin{equation}\label{eq:phase}
  1-\cos2\pi z\le21.8\,z(z-1)^2\qquad(z\ge0).
 \end{equation}
-For $z\le0.35$ and for $z\ge1$ it follows from $1-\cos2\pi z\le2\pi^2z^2$ and $1-\cos2\pi z\le2\pi^2(z-1)^2$, and for $0.35\le z\le0.6$ from $1-\cos2\pi z\le2$. For $0.6\le z\le1$ one uses $1-\cos t\le\frac{t^2}2-\frac{t^4}{24}+\frac{t^6}{720}$ with $t=2\pi(1-z)$. The numerical values follow from the exact $p_n$ for $n\le10$. For $n\ge12$ we have $\mu_n^2\le0.51$ by~\eqref{eq:wallis}, and $\frac{t-1}t0.51-\frac{t-2}{2(t-1)}<0.013$ for $t\ge12$.
+For $z\le0.35$ and for $z\ge1$ it follows from $1-\cos2\pi z\le2\pi^2z^2$ and $1-\cos2\pi z\le2\pi^2(z-1)^2$, and for $0.35\le z\le0.6$ from $1-\cos2\pi z\le2$. For $0.6\le z\le1$ put $y=1-z$ and use $1-\cos t\le t^2/2-t^4/24+t^6/720$ with $t=2\pi y$. On $[0,0.25]$, $[0.25,0.30]$ and $[0.30,0.40]$ this gives $1-\cos t\le19.74y^2(1-ay^2)$ with $a=3,2.89,2.58$, respectively. In each interval $19.74(1-ay^2)\le21.8(1-y)$. The numerical values follow from the exact $p_n$ for $n\le10$. For $n\ge12$ we have $\mu_n^2\le0.51$ by~\eqref{eq:wallis}, and $\frac{t-1}t0.51-\frac{t-2}{2(t-1)}<0.013$ for $t\ge12$.
 \end{proof}
 
 \section{Six, eight and ten tied bits}\label{sec:cert}
@@ -229,37 +240,46 @@ $10$ & $0.71544$ & $0.708$ & $0.954$ & $0.245$ & $0.150$\\
 \bottomrule
 \end{tabular}
 \end{center}
-By permutations, reflections of the $y_j$ and a change of the sign of $V$ we can achieve $a_1\ge\dots\ge a_n$, $a_1+a_n\ge0$ and $b_j\ge0$.
+By a permutation of the selected bits and a change of the sign of $V$ we can achieve $a_1\ge\dots\ge a_n$ and $a_1+a_n\ge0$, and we use $\abs{b_j}$ in the free-coordinate bounds.
 
 \emph{Step 1. Bounds for pairs.} We have
 \[
- a_1+a_2<\gamma_1,\qquad-a_{n-1}-a_n<\gamma_1,\qquad a_1+b_j<\gamma_2,\qquad b_i+b_j<0.911\ (i\ne j),\qquad b_j<0.721 .
+ a_1+a_2<\gamma_1,\quad-a_{n-1}-a_n<\gamma_1,\quad a_1+\abs{b_j}<\gamma_2,\quad \abs{b_i}+\abs{b_j}<0.911\ (i\ne j),\quad \abs{b_j}<0.721 .
 \]
-The last one follows from $b_j\le m\le\abs\chi$. Suppose that one of the others is false. Then Lemma~\ref{lem:pairs} applies with $\rho$ equal to the quotient of the right side and~$\abs{Pe}$. In all nine cases one computes that $\rho A+\sqrt{1-\rho^2}B\ge\mu$, which is a contradiction. The smallest difference of the two sides is larger than $4\cdot10^{-5}$.
+The last one follows from $\abs{b_j}\le m\le\abs\chi$. For the other bounds, use the first three rows of Lemma~\ref{lem:pairs}. For each row let $k$ denote the asserted upper bound on the corresponding sum, namely $0.911$, $\gamma_1$ or $\gamma_2$. The following values of $\rho$ satisfy $\rho\abs{Pe}\le k$ and $\rho A+\sqrt{1-\rho^2}B\ge\mu$:
+\[
+\begin{array}{c|ccc}
+n & y_i,y_j & x_i,x_j\text{ (equal signs)} & x_i,y_j\\ \hline
+6&0.644174&0.562916&0.758489\\
+8&0.644174&0.554401&0.716421\\
+10&0.644174&0.559723&0.692104
+\end{array}
+\]
+These comparisons follow by squaring nonnegative quantities. A sum at least $k$ would therefore give $\abs\chi\ge\mu$.
 
 \emph{Step 2. At most one large free coefficient.} For fixed $x$ the mean of $\cos(2\pi V/d)$ over $y$ is $\cos(2\pi a\cdot x/d)\prod_j\cos(2\pi b_j/d)$. Since $\abs{\cos t}\le\exp(-\frac12\dist(t,\pi\Z)^2)$, Lemma~\ref{lem:inv} gives
 \[
  1-21.8\,\eta_n\le\exp\Bigl(-\frac12\sum_j\dist\Bigl(\frac{2\pi b_j}d,\pi\Z\Bigr)^2\Bigr).
 \]
-It follows that the sum of the squared distances is smaller than $(2\pi\ell)^2$. In other words, there are integers $l_j\ge0$ with $\sum_j(b_j-\frac d2l_j)^2<d^2\ell^2$. If two of the $l_j$ were not zero, then the corresponding two coefficients would have a sum of at least $d(1-\sqrt2\,\ell)\ge\sqrt2-2\ell>0.911$, a contradiction to Step~1. We call the coefficient with $l_j\ne0$, if there is one, $b_*$, and otherwise we put $b_*=0$. Let $r$ be the norm of all other $b_j$. Then $r<d\ell\le\gamma_3$, because $d^2\le\frac{2n}{n-2}$.
+It follows that the sum of the squared distances is smaller than $(2\pi\ell)^2$. In other words, there are integers $l_j$ with $\sum_j(b_j-\frac d2l_j)^2<d^2\ell^2$. If two of the $l_j$ were not zero, then the corresponding two coefficient magnitudes would have a sum of at least $d(1-\sqrt2\,\ell)\ge\sqrt2-2\ell>0.911$, a contradiction to Step~1. We call the magnitude of the coefficient with $l_j\ne0$, if there is one, $b_*$, and otherwise we put $b_*=0$. Let $r$ be the norm of all other $b_j$. Then $r<d\ell\le\gamma_3$, because $d^2\le\frac{2n}{n-2}$.
 
-\emph{Step 3. A finite problem.} Let $Z$ be the sum of the terms with the other~$b_j$. For real $c$ we have $\E\abs{c+Z}=\E\max(\abs c,\abs Z)\ge\max(\abs c,\frac r{\sqrt2})$ by symmetry and~\eqref{eq:sz}. By the symmetry $x\mapsto-x$ of~$S$ we may fix the sign of the bit that belongs to~$b_*$. So
+\emph{Step 3. A finite problem.} Let $Z$ be the sum of the terms with the other~$b_j$. For real $c$ we have $\E\abs{c+Z}=\E\max(\abs c,\abs Z)\ge\max(\abs c,\frac r{\sqrt2})$ by symmetry and~\eqref{eq:sz}. When a free bit is retained, symmetry of the slice allows either orientation for that bit. So
 \begin{equation}\label{eq:max}
  \binom n{n/2}^{-1}\sum_{x\in S}\max\bigl(\abs{a\cdot x+b_*},\,0.7071\,r\bigr)\le m<\mu .
 \end{equation}
 
 \begin{lemma}\label{lem:cert}
-Let $n\in\{6,8,10\}$. Let $a_1\ge\dots\ge a_n$ with $\sum a_i=0$ and $a_1+a_n\ge0$, let $b_*,r\ge0$, and suppose that~\eqref{eq:max} holds and that $a_1+a_2\le\gamma_1$, $-a_{n-1}-a_n\le\gamma_1$, $a_1+b_*\le\gamma_2$, $b_*\le0.721$ and $r\le\gamma_3$. Then $\abs a^2+b_*^2+r^2<1$.
+Let $n\in\{6,8,10\}$. Let $a_1\ge\dots\ge a_n$ with $\sum a_i=0$ and $a_1+a_n\ge0$, let $b_*,r\ge0$, and suppose that the average on the left of~\eqref{eq:max} is at most $\mu$ and that $a_1+a_2\le\gamma_1$, $-a_{n-1}-a_n\le\gamma_1$, $a_1+b_*\le\gamma_2$, $b_*\le0.721$ and $r\le\gamma_3$. Then $\abs a^2+b_*^2+r^2<1$.
 \end{lemma}
 
-The conclusion contradicts $\abs a^2+\abs b^2=1$. So this lemma completes the proof of Proposition~\ref{prop:slice} for $n=6,8,10$. It is the only place where the proof of Theorem~\ref{thm:maj} uses a computer in an essential way.
+The conclusion contradicts $\abs a^2+\abs b^2=1$. So this lemma completes the proof of Proposition~\ref{prop:slice} for $n=6,8,10$. The certificate below proves the finite inequality using integer arithmetic.
 
 \begin{proof}
-All quantities are linear in the vector $\zeta=(a_1-a_2,\dots,a_{n-1}-a_n,b_*,r)$, whose $n+1$ entries are nonnegative. The assumptions have the form $g_i(\zeta)\ge0$ with affine functions~$g_i$. Here~\eqref{eq:max} gives one such inequality for every way to choose, for each $x\in S$, one of the three lower bounds $a\cdot x+b_*$, $-a\cdot x-b_*$ and $0.7071\,r$ for the maximum. The proof consists of a few such choices ($5$, $5$ and $9$ for $n=6$, $8$ and~$10$) and of nonnegative rational numbers $\lambda_{ij}$, of which $31$, $36$ and $53$ are not zero, such that
+Use the vector $\zeta=(a_1-a_2,\dots,a_{n-1}-a_n,b_*,r)$, whose $n+1$ entries are nonnegative. Since $\sum_i a_i=0$, the $a_i$ are linear functions of these differences. The assumptions have the form $g_i(\zeta)\ge0$ with affine functions~$g_i$. The bound on the average gives one such inequality for every way to choose, for each $x\in S$, one of the three lower bounds $a\cdot x+b_*$, $-a\cdot x-b_*$ and $0.7071\,r$ for the maximum. The certificate for each size specifies a finite list of these choices and nonnegative rational multipliers $\lambda_{ij}$ such that
 \[
  1-\abs a^2-b_*^2-r^2-\sum_{i,j}\lambda_{ij}\,g_i(\zeta)g_j(\zeta)
 \]
-is a quadratic polynomial in $\zeta$ in which all coefficients, including the constant term, are positive. (The coordinates of~$\zeta$ are among the~$g_i$.) So this expression is positive for $\zeta\ge0$. The data were found by linear programming in floating point arithmetic. They are integers, and the check that all coefficients are positive uses only integers. It is done by the kernel of Lean, and once more by the program \texttt{check.py}, which contains the data.
+is a quadratic polynomial in $\zeta$ in which all coefficients, including the constant term, are positive. (The coordinates of~$\zeta$ are among the~$g_i$.) So this expression is positive for $\zeta\ge0$. The certificates encode the choices and the scaled multipliers as integers. Lean checks the entries of the resulting matrix and proves that this implies the asserted bound. The program \texttt{check.py} provides a second check.
 \end{proof}
 
 \section{Twelve or more tied bits}\label{sec:large-n}
@@ -269,12 +289,12 @@ Let $n\ge12$ be even, and suppose that Proposition~\ref{prop:slice} fails for a 
  \abs\chi^2\le0.51,\qquad\E\cos\frac{2\pi V}d\ge1-0.2834,\qquad2\le d^2\le2.4 .
 \end{equation}
 
-\step{Step 1. $V$ is close to a half-integer form}
-Let $\theta_i=2\pi a_i/d$ and $\varphi_j=2\pi b_j/d$. We generate a uniform point of $S$ as follows. We take a uniform perfect matching of the $n$ positions and independent signs for its edges, and we give the two ends of an edge opposite values. (Random matchings are used for a first moment on the slice, with additional free signs, in~\cite[Lemma~5]{Ni} and in~\cite[Lemma~5]{Er3}.) Given the matching, the mean of $\cos(2\pi V/d)$ is a product of cosines. Since $\abs{\cos t}\le e^{-\sin^2t/2}$,
+\step{Step 1. Approximation by a half-integer form}
+Let $\theta_i=2\pi a_i/d$ and $\varphi_j=2\pi b_j/d$. We generate a uniform point of $S$ as follows. Order the $n$ positions by a uniform random permutation and match the first with the last, the second with the next to last, and so on. Give the two ends of each edge opposite values, choosing the orientations independently and uniformly. (Random matchings are used for a first moment on the slice, with additional free signs, in~\cite[Lemma~5]{Ni} and in~\cite[Lemma~5]{Er3}.) Given the matching, the mean of $\cos(2\pi V/d)$ is a product of cosines. Since $\abs{\cos t}\le e^{-\sin^2t/2}$,
 \[
  \E\cos\frac{2\pi V}d\le\E e^{-Z/2},\qquad Z=\sum_{\{i,j\}\text{ matched}}\sin^2(\theta_i-\theta_j)+\sum_j\sin^2\varphi_j .
 \]
-Let $\mu=\E Z$. An edge occurs with probability $\frac1{n-1}$, and two disjoint edges occur together with probability $\frac1{(n-1)(n-3)}$. Since $\frac{n-1}{n-3}\le\frac{11}9$ and $\sin^4\le\sin^2$, it follows that $\E Z^2\le\mu+\frac{11}9\mu^2$. We claim that $\mu<1$. For $t\ge0$ we have $1-e^{-t/2}\ge0.42\,t-0.06\,t^2$. If $\mu\ge1$, we use this for $t=Z/\mu\le Z$ and get
+Let $\mu=\E Z$. An edge occurs with probability $\frac1{n-1}$, and the probability that two disjoint edges occur together is at most $\frac1{(n-1)(n-3)}$. Since $\frac{n-1}{n-3}\le\frac{11}9$ and $\sin^4\le\sin^2$, it follows that $\E Z^2\le\mu+\frac{11}9\mu^2$. We claim that $\mu<1$. For $t\ge0$ we have $1-e^{-t/2}\ge0.42\,t-0.06\,t^2$. If $\mu\ge1$, we use this for $t=Z/\mu\le Z$ and get
 \[
  \E(1-e^{-Z/2})\ge0.42-0.06\Bigl(\frac1\mu+\frac{11}9\Bigr)>0.2834 ,
 \]
@@ -318,6 +338,6 @@ This is false for $n\ge12$.
 \step{Step 4. The ties of the pair}
 So $l=e$ is a pair. The distance of $v$ from the line spanned by $Pe$ is at most $d\abs w$, and $d^2\abs w^2<2.4\cdot0.031$. Therefore $\abs{v\cdot e}\ge0.962\abs{Pe}$, and after a change of the sign of $e$ we can apply Lemma~\ref{lem:pairs} with $\rho=0.962$. In each row $A\ge0.69$ and $B\ge0.20$, because $n\ge12$. So
 \[
- \abs\chi\ge0.962\cdot0.69+\sqrt{1-0.962^2}\cdot0.20>0.718,\qquad\abs\chi^2>0.515 .
+ \abs\chi\ge0.962\cdot0.69+\sqrt{1-0.962^2}\cdot0.20\ge0.717,\qquad\abs\chi^2>0.51 .
 \]
 This contradicts~\eqref{eq:hyp12} and proves Proposition~\ref{prop:slice} and Theorem~\ref{thm:maj}.\qed

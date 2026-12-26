@@ -154,4 +154,54 @@ theorem uncovered_seven :
       ∃ x : Cube 7, let K := k none + lin (fun i => k (some i)) x
                     K ≠ 0 ∧ Real.sign (lin a x) ≠ Real.sign K := sorry
 
+theorem homogeneous_mean_zero (n : ℕ) (a : Fin n → ℝ) :
+    Ex (fun x => Real.sign (lin a x)) = 0 := sorry
+
+theorem odd_majority_weight (j : ℕ) :
+    let a : Fin (2*j+1) → ℝ := fun _ => 1
+    (∀ x, lin a x ≠ 0) ∧ W a = ((2*j+1 : ℕ) : ℝ) * tieProb (2*j) ^ 2 := sorry
+
+theorem odd_majority_limit :
+    Tendsto (fun j : ℕ => W (fun _ : Fin (2*j+1) => (1:ℝ))) atTop (𝓝 (2/π)) := sorry
+
+theorem even_majority_weight (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) :
+    W (fun _ : Fin n => (1:ℝ)) = n * tieProb n ^ 2 ∧ n * tieProb n ^ 2 < 2/π := sorry
+
+theorem even_majority_deficit :
+    Tendsto (fun j : ℕ => ((2*j : ℕ) : ℝ) *
+      (2 / π - ((2*j : ℕ) : ℝ) * tieProb (2*j) ^ 2)) atTop (𝓝 (1 / π)) := sorry
+
+theorem odd_majority_decreasing :
+    StrictAnti (fun j : ℕ => ((2*j+1 : ℕ) : ℝ) * tieProb (2*j) ^ 2) := sorry
+
+theorem tie_gap_bounds (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) :
+    1 / 2 < 2 / (π * tieProb n ^ 2) - n ∧ 2 / (π * tieProb n ^ 2) - n < 0.55 := sorry
+
+theorem tie_gap_limit :
+    Tendsto (fun j : ℕ => 2 / (π * tieProb (2*j) ^ 2) - ((2*j : ℕ) : ℝ))
+      atTop (𝓝 (1 / 2)) := sorry
+
+theorem slice_deficit (n : ℕ) (hn : Even n) (h2 : 2 ≤ n) (w : ℝ)
+    (hw : (1 - 1 / ((n : ℝ) - 1) ^ 2) / 2 ≤ w) :
+    2 / π - 1 / (n : ℝ) ^ 2 ≤ tieProb n ^ 2 * (n + w) := sorry
+
+theorem regular_dimension (n : ℕ) (a : Fin n → ℝ) (ha : ∑ i, a i ^ 2 = 1)
+    (hd : ∀ i, |a i| ≤ 1 / 3000) : 9000000 ≤ n := sorry
+
+theorem large_dimension (n : ℕ) (v : Option (Fin n) → ℝ) (σ : ℝ)
+    (T : Finset (Option (Fin n))) (hσ : 0 < σ) (hT : ∑ i ∈ T, v i ^ 2 = σ ^ 2)
+    (hd : ∀ i ∈ T, |v i| ≤ 1 / 45000000 * σ) : 45000000 ^ 2 ≤ n + 1 := sorry
+
+theorem unspecified_dimension (c : ℝ) (hc : 0 < c) :
+    ∃ N : ℕ, (∀ n : ℕ, n ≤ N → ∀ a : Fin n → ℝ, ∑ i, a i ^ 2 = 1 →
+      (∀ x, lin a x ≠ 0) → 2 / π + c * ∑ i, a i ^ 4 ≤ W a) →
+    (∀ (n : ℕ) (a : Fin n → ℝ), ∑ i, a i ^ 2 = 1 → (∀ x, lin a x ≠ 0) →
+      2 / π + min (c / 2) (1 / 10 ^ 7) * ∑ i, a i ^ 4 ≤ W a) ∧
+    (∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ), b = 1 ∨ b = -1 →
+      let f : Cube n → ℝ := fun x => if lin a x = s then b else Real.sign (lin a x - s)
+      2 / π ≤ (Ex f) ^ 2 + ∑ i, (Ex fun x => f x * sg (x i)) ^ 2) := sorry
+
+theorem seven_weight :
+    W ![4,3,2,2,2,1,1] = 173 / 256 ∧ 2 / π < W ![4,3,2,2,2,1,1] := sorry
+
 end Halfspace

@@ -4,7 +4,7 @@
 # Separate controls change 1/3000 to 1/2999 and 1/45000000 to 1/44999999.
 # Controls change 2 / π to 3 / π, change only the explicit threshold bound to 4 / π, weaken the strict flat conclusion, or change only the affine conclusion of the reduction.
 # A fifth control changes only the explicit regular-part cutoff.
-# The last two change the weight formula and the first coefficient of the seven-bit example.
+# Further controls change the tie formula, the seven-bit input, the slice bound and the exact weight.
 cd "$(dirname "$0")" || exit 1; P=$(cd "${LEAN_PACKAGE_DIR:-.lake/packages}" && pwd) || exit 1; export PATH=$HOME/.elan/toolchains/$(sed 's|/|--|;s|:|---|' lean-toolchain)/bin:$PATH
 [ -f .out/Half/Audit.olean ] || { echo "FAIL: run check.sh first"; exit 1; }
 F="-DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3"
@@ -12,6 +12,7 @@ LM=; for d in "$P"/*/; do LM=$LM:$d.lake/build/lib/lean; done; LM=${LM#:}; O=.ou
 C="Halfspace.large_coefficients Halfspace.exists_large Halfspace.regular_halfspaces Halfspace.regular_halfspaces_threshold Halfspace.exists_regular Halfspace.regular_halfspaces_explicit Halfspace.regular_halfspaces_threshold_explicit Halfspace.flat_threshold Halfspace.flat_radius Halfspace.flat_example Halfspace.bounded_dimension_reduction"
 C="$C Halfspace.large_coefficients_explicit Halfspace.exists_large_explicit Halfspace.regular_halfspaces_3000 Halfspace.regular_halfspaces_threshold_3000 Halfspace.large_coefficients_3000 Halfspace.exists_large_3000"
 C="$C Halfspace.majority_on_ties Halfspace.majority_on_ties_limit Halfspace.majority_on_ties_excess Halfspace.uncovered_seven"
+C="$C Halfspace.homogeneous_mean_zero Halfspace.odd_majority_weight Halfspace.odd_majority_limit Halfspace.even_majority_weight Halfspace.even_majority_deficit Halfspace.odd_majority_decreasing Halfspace.tie_gap_bounds Halfspace.tie_gap_limit Halfspace.slice_deficit Halfspace.regular_dimension Halfspace.large_dimension Halfspace.unspecified_dimension Halfspace.seven_weight"
 sed 's|2 / π|3 / π|' Challenge.lean > $O/bad/Challenge.lean
 sed '/^theorem regular_halfspaces_threshold_explicit /,/^$/s|2 / π|4 / π|' Challenge.lean > $O/explicit/Challenge.lean
 cmp -s Challenge.lean $O/explicit/Challenge.lean && { echo "FAIL: explicit control unchanged"; exit 1; }
@@ -69,14 +70,20 @@ LEAN_PATH=$LM lean $F -o $O/part/Challenge.olean $O/part/Challenge.lean > /dev/n
 con-leche --trusted --jobs=${JOBS:-2} --compare $O/part.ndjson $O/all.ndjson > $O/part.txt 2>&1 && { echo "FAIL: the part control was accepted"; exit 1; }
 grep -qF 'large_coefficients_3000' $O/part.txt || { echo "FAIL: part control did not identify the changed theorem"; tail $O/part.txt; exit 1; }
 echo "part control refused: $(grep -v '^ *$' $O/part.txt | tail -1 | cut -c1-300)"
-for test in ties seven; do
+for test in ties seven gap weight; do
   mkdir -p "$O/$test"
   if [ "$test" = ties ]; then
     name=Halfspace.majority_on_ties
     sed '/^theorem majority_on_ties /,/^$/s|n + q [*] tieProb|n + 2 * q * tieProb|' Challenge.lean > "$O/$test/Challenge.lean"
-  else
+  elif [ "$test" = seven ]; then
     name=Halfspace.uncovered_seven
     sed '/^theorem uncovered_seven /,/^$/s|4,3,2,2,2,1,1|5,3,2,2,2,1,1|' Challenge.lean > "$O/$test/Challenge.lean"
+  elif [ "$test" = gap ]; then
+    name=Halfspace.tie_gap_bounds
+    sed '/^theorem tie_gap_bounds /,/^$/s|0.55|0.54|' Challenge.lean > "$O/$test/Challenge.lean"
+  else
+    name=Halfspace.seven_weight
+    sed '/^theorem seven_weight /,/^$/s|173 / 256|172 / 256|' Challenge.lean > "$O/$test/Challenge.lean"
   fi
   cmp -s Challenge.lean "$O/$test/Challenge.lean" && { echo "FAIL: $test control unchanged"; exit 1; }
   LEAN_PATH=$LM lean $F -o "$O/$test/Challenge.olean" "$O/$test/Challenge.lean" > /dev/null &&

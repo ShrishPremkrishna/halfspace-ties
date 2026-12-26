@@ -159,11 +159,14 @@ def numbers_majority():
     # Section 3
     r = lambda z: sqrt((8 + 4 * z * z) / (8 + 8 * z * z + 3 * z**4))
     J = lambda y, z: (y + z) / 2 + sqrt(1 - 2 * y * z) / (2 * sqrt(2))
-    assert KAPPA * r(0.5) > 0.7499
-    for l, h, t, L, L2, low in ((0.50, 0.64, 0.47, 0.72171, 0.75529, 0.742), (0.64, 0.70, 0.27, 0.70825, 0.78348, 0.741),
-                                (0.70, 0.74, 0.16, 0.69892, 0.79279, 0.741)):
-        assert J(l, t) > low and L <= KAPPA * r(h) and L2 <= KAPPA * r(t) and h * h * L + (1 - h * h) * L2 > 0.741
-    assert mu2(2) < 0.5465 < 0.74**2 and mu2(4) < 0.5271 < 0.54 < 0.74**2 - 1 / 144
+    assert KAPPA * r(0.5) >= 0.74
+    for l, h, t, L, L2 in ((0.50, 0.64, 0.47, 0.7217, 0.7552),
+                           (0.64, 0.70, 0.27, 0.7082, 0.7834),
+                           (0.70, 0.74, 0.16, 0.6989, 0.7927)):
+        assert J(l, t) >= 0.74 and L <= KAPPA * r(h) and L2 <= KAPPA * r(t)
+        assert h * h * L + (1 - h * h) * L2 >= 0.74
+        assert 8 * (0.74 - (l + t) / 2)**2 <= 1 - 2 * l * t
+    assert mu2(2) < 0.5465 < 0.74**2 and mu2(4) < 0.54 < 0.74**2 - 1 / 144
     # Section 4
     assert all(mu2(n) <= 0.5 + 1 / (8 * n + 4) + 1e-9 and 0.5 < mu2(n) < 0.55 for n in range(2, 400, 2))
     assert eta(6) < 0.03249 and eta(8) < 0.02170 and eta(10) < 0.01622
@@ -173,15 +176,19 @@ def numbers_majority():
         assert 1 - cos(2 * pi * z) <= 21.8 * z * (z - 1) ** 2 + 1e-12
     # Section 5
     rows = {6: (0.72041, 0.650, 1.027, 0.433, 0.2499), 8: (0.71736, 0.679, 0.981, 0.300, 0.181), 10: (0.71544, 0.708, 0.954, 0.245, 0.150)}
+    trials = {6: (0.644174, 0.562916, 0.758489),
+              8: (0.644174, 0.554401, 0.716421),
+              10: (0.644174, 0.559723, 0.692104)}
     slack = 1
     for n, (mu, g1, g2, g3, ell) in rows.items():
         assert sqrt(mu2(n)) < mu
-        for bound, length2, A, B in ((0.911, 2, 1 / sqrt(2), m0(n) / 2), (g1, 2 - 4 / n, m0(n), n * m0(n - 2) / (2 * (n - 1))),
-                                     (g2, 2 - 1 / n, (2 - 1 / n) ** -0.5, m0(n) / 2 - 1 / (2 * (n - 1)))):
-            rho = bound / sqrt(length2)
+        tests = ((0.911, 2, 1 / sqrt(2), m0(n) / 2), (g1, 2 - 4 / n, m0(n), n * m0(n - 2) / (2 * (n - 1))),
+                                     (g2, 2 - 1 / n, (2 - 1 / n) ** -0.5, m0(n) / 2 - 1 / (2 * (n - 1))))
+        for rho, (bound, length2, A, B) in zip(trials[n], tests):
+            assert rho * sqrt(length2) <= bound
             slack = min(slack, rho * A + sqrt(1 - rho * rho) * B - mu)
         assert 1 - 21.8 * eta(n) > exp(-((2 * pi * ell) ** 2) / 2) and sqrt(2 * n / (n - 2)) * ell <= g3 and sqrt(2) - 2 * ell > 0.911
-    assert slack > 4e-5
+    assert slack >= 0
     # Section 6
     assert all(1 - exp(-t / 2) >= 0.42 * t - 0.06 * t * t - 1e-12 for t in (i / 1000 for i in range(20001)))
     assert 0.42 - 0.06 * (1 + 11 / 9) > 0.2834 >= 21.8 * 0.013 and 0.031 - 81 / 16 * 0.031**2 > 0.026 and 0.052 + 3 / 22 < 0.25
@@ -190,7 +197,7 @@ def numbers_majority():
         AB = ((1 / sqrt(2), m0(n) / 2), (m0(n), n * m0(n - 2) / (2 * (n - 1))), ((2 - 1 / n) ** -0.5, m0(n) / 2 - 1 / (2 * (n - 1))),
               (n / (sqrt(2) * (n - 1)), (n - 4) / (2 * (n - 1)) * m0(n - 2)))
         assert all(A >= 0.69 and B >= 0.20 for A, B in AB)
-    assert (0.962 * 0.69 + sqrt(1 - 0.962**2) * 0.20) ** 2 > 0.515
+    assert 0.962 * 0.69 + sqrt(1 - 0.962**2) * 0.20 >= 0.717 > sqrt(0.51)
     print("numbers of Sections 3 to 6: ok, least slack for a pair", round(slack, 6))
 
 
@@ -199,19 +206,24 @@ def numbers_cutoff():
     # Section 7
     assert h * h + 0.074**4 < 3.1e-5 and KAPPA * (1 + 0.074**2 / 2 - 0.074**4 / 24) / sqrt(1 + 0.074**2) >= KAPPA + 8 * h * h
     assert 13 / 6 * sqrt(pi / 2) + 3 * sqrt(2 * pi) < 12 and 2 / pi * 12 < 8 and 2048 * 0.074 + 3 * sqrt(8 * pi) < 168
-    assert KAPPA / 12 - 2 / pi * (0.1032 + 15 / 288 * sqrt(pi / 2) * 3.1e-5) > 5e-4 and exp(-3 * 6.5**2 / 8) < 1 / 2.7e6
+    assert KAPPA / 12 - 2 / pi * (0.1032 + 15 / 288 * sqrt(pi / 2) * 3.1e-5) > 1e-4 and exp(-3 * 6.5**2 / 8) < 1 / 2.7e6
     assert sqrt(pi / 0.497) < 2.52 and sqrt(pi / 0.48) < 2.56 and 2.52 * 5 / 3 / 49 < 0.103
     assert max(1 / 1.96, sqrt(pi / 0.455) * exp(-0.455 * 1.25**2) / 2.52) < 0.62 and 2.52 * (0.62 + 2 / 3) / (3.3 * pi**2) < 0.103
     g = lambda y: exp(-0.48 * y * y)
     c = 0.82 * pi
     assert max(g(i * c / 100000) + g(c - i * c / 100000) for i in range(100001)) <= 1.07
     total = 2.56 * 1.012 * (g(c) + g(0.58 * pi) / 4 + 1.07 * sum(1 / j**2 for j in (3, 5, 7, 9))) + 0.252
-    assert total < 1.008 < 0.103 * 0.997 * pi**2 and 1 / (1 - 46 / 9400) ** 2 < 1.012 and 0.29**2 + 0.5 < 0.82**2
+    assert total <= 1.012 < 0.103 * 0.997 * pi**2 and 1 / (1 - 46 / 9400) ** 2 < 1.012 and 0.29**2 + 0.5 < 0.82**2
     assert 0.58 + 2 * 63 / pi < 42
+    assert g(c) <= 0.0431 and g(0.58 * pi) <= 0.206
+    assert 0.98 * 3.3 - 200 * 0.034**2 * 0.4**2 >= 1.001 * 3.1
+    for mass, cap, radius, goal in ((10.6, 0.035, 0.4, 12), (3.35, 0.026, 0.82, 3.6),
+                                    (13.4, 0.026, 0.58, 14.4)):
+        assert mass + 200 * cap**2 * radius**2 <= 0.98 * 0.999 * goal
     # Section 8
     q = lambda w, th: 0.36 * w * sqrt(th) + 2e-4
     assert 3.1 / 6 - 2 / 3 + 0.822 * (0.5 - q(0.035, 12)) - 0.411**2 - 2e-4 > 0.03
-    assert -0.004 + 1.162 * 0.30 - 0.581**2 > 0.007 and 0.5 - 2e-4 - 0.602 * 0.03 - 0.301**2 > 0.3
+    assert -0.004 + 1.162 * 0.30 - 0.581**2 > 0.007 and 0.5 - 2e-4 - 0.602 * 0.044 - 0.301**2 > 0.3
     ends = [0, 0.02, 0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.35, 2.3, 2.6]
     R, worst, gain = 0.821, 0, 1
     for i, (a, b) in enumerate(zip(ends, ends[1:])):
@@ -274,7 +286,7 @@ def weight(a, s=0, tie=1):
         tot += f
         for i in range(n):
             co[i] += f * x[i]
-    return (tot * tot + sum(c * c for c in co)) / 4**n
+    return Q(tot * tot + sum(c * c for c in co), 4**n)
 
 
 def agrees(a, k):
@@ -288,7 +300,13 @@ def agrees(a, k):
 def examples():
     # majority of n bits, ties decided by the majority of q others: W = p_n^2 (n + q p_{q-1}^2)
     for n, q in ((2, 3), (4, 3), (4, 5), (6, 3)):
-        assert abs(weight([10] * n + [1] * q) - p(n) ** 2 * (n + q * p(q - 1) ** 2)) < 1e-12
+        assert abs(weight([q + 1] * n + [1] * q) - p(n) ** 2 * (n + q * p(q - 1) ** 2)) < 1e-12
+    # The consecutive odd weights and the conditional slice bound.
+    for n in range(2, 102, 2):
+        pn = Q(comb(n, n // 2), 2**n)
+        prev = Q(comb(n - 2, n // 2 - 1), 2**(n - 2))
+        assert (n + 1) * pn**2 < (n - 1) * prev**2
+        assert pn**2 * (n + (1 - Q(1, (n - 1)**2)) / 2) >= 2 / pi - 1 / n**2
     n, q = 400, 10001
     c = 2 / pi * (2 / pi - 0.5)
     assert abs(c - 0.087) < 1e-3 and abs(n * (p(n) ** 2 * (n + q * p(q - 1) ** 2) - 2 / pi) - c) < 1e-3
@@ -310,7 +328,8 @@ def examples():
     print("Corollary 1.2 on", seen, "random halfspaces: smallest weight", round(low, 5))
     a = (4, 3, 2, 2, 2, 1, 1)
     assert not any(agrees(a, k) for k in itertools.product((0, 1, -1), repeat=8) if any(k))
-    print("the example of dimension 7 agrees with no majority; its weight is", round(weight(a), 5))
+    assert weight(a) == Q(173, 256)
+    print("seven-bit example: no signed majority agreement, weight", weight(a))
 
 
 if __name__ == "__main__":
