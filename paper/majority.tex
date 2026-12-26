@@ -121,7 +121,7 @@ Let $V$ be normalized, $U=\abs a^2$ and $d^2=2\bigl(1+\frac{2U}{n-2}\bigr)$. The
 \end{enumerate}
 \end{lemma}
 
-By scaling, $\E\abs V\ge m_0(n)(\abs a^2+\abs b^2)^{1/2}$ if we only assume $\sum a_i=0$. For $b=0$ this is the sharp inequality $\E\abs{a\cdot x}\ge\bigl(\frac{n-2}{2(n-1)}\bigr)^{1/2}(\E(a\cdot x)^2)^{1/2}$ of Ivanisvili and Xie~\cite[Theorem~3]{IX}, by~\eqref{eq:cov} below. The operator $L$ in the proof is, on the slice, a multiple of the one in their proof, and the pointwise bound for $L\abs V$ is theirs. We need free bits as well, and part~(i), and so we give a different proof, by third moments.
+By scaling, $\E\abs V\ge m_0(n)(\abs a^2+\abs b^2)^{1/2}$ if we only assume $\sum a_i=0$. For $b=0$ this is the sharp inequality $\E\abs{a\cdot x}\ge\bigl(\frac{n-2}{2(n-1)}\bigr)^{1/2}(\E(a\cdot x)^2)^{1/2}$ of Ivanisvili and Xie~\cite[Theorem~3]{IX}, by~\eqref{eq:cov} below. The operator $L$ in the proof is, on the slice, a multiple of the one in their proof, and the pointwise bound for $L\abs V$ is theirs. With free bits, for even $n\ge6$ and with the constant $\frac{17}{25}$ in place of $m_0(n)$, the inequality is due to Nichols~\cite[Lemma~6]{Ni}, by random matchings. We need the constant $m_0(n)$ with free bits, and part~(i), and so we give a different proof, by third moments.
 
 \begin{proof}
 For $i\ne j$ we have $\E x_ix_j=-\frac1{n-1}$, because $x_i\sum_jx_j=0$. So for vectors $a,a'$ with $\sum a_i=\sum a_i'=0$
@@ -290,7 +290,7 @@ Let $n\ge12$ be even, and suppose that Proposition~\ref{prop:slice} fails for a 
 \end{equation}
 
 \step{Step 1. Approximation by a half-integer form}
-Let $\theta_i=2\pi a_i/d$ and $\varphi_j=2\pi b_j/d$. We generate a uniform point of $S$ as follows. Order the $n$ positions by a uniform random permutation and match the first with the last, the second with the next to last, and so on. Give the two ends of each edge opposite values, choosing the orientations independently and uniformly. (Random matchings are used for a first moment on the slice, with additional free signs, in~\cite[Lemma~5]{Ni} and in~\cite[Lemma~5]{Er3}.) Given the matching, the mean of $\cos(2\pi V/d)$ is a product of cosines. Since $\abs{\cos t}\le e^{-\sin^2t/2}$,
+Let $\theta_i=2\pi a_i/d$ and $\varphi_j=2\pi b_j/d$. We generate a uniform point of $S$ as follows. Order the $n$ positions by a uniform random permutation and match the first with the last, the second with the next to last, and so on. Give the two ends of each edge opposite values, choosing the orientations independently and uniformly. (Random matchings are used for a first moment on the slice, with additional free signs, in~\cite[Lemma~6]{Ni} and in~\cite[Lemma~5]{Er3}.) Given the matching, the mean of $\cos(2\pi V/d)$ is a product of cosines. Since $\abs{\cos t}\le e^{-\sin^2t/2}$,
 \[
  \E\cos\frac{2\pi V}d\le\E e^{-Z/2},\qquad Z=\sum_{\{i,j\}\text{ matched}}\sin^2(\theta_i-\theta_j)+\sum_j\sin^2\varphi_j .
 \]
