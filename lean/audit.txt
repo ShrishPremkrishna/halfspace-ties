@@ -1,0 +1,232 @@
+@[reducible] def Halfspace.Cube : ℕ → Type :=
+fun n => Fin n → Bool
+def Halfspace.sg : Bool → ℝ :=
+fun b => if b = true then 1 else -1
+def Halfspace.lin : {n : ℕ} → (Fin n → ℝ) → Halfspace.Cube n → ℝ :=
+fun {n} a x => ∑ i, a i * Halfspace.sg (x i)
+def Halfspace.Ex : {n : ℕ} → (Halfspace.Cube n → ℝ) → ℝ :=
+fun {n} F => (∑ x, F x) / 2 ^ n
+def Halfspace.W : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} a => ∑ i, (Halfspace.Ex fun x => (Halfspace.lin a x).sign * Halfspace.sg (x i)) ^ 2
+def Halfspace.dot : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℝ :=
+fun {n} a b => ∑ i, a i * b i
+def Halfspace.sd : Fin 2 → ℝ → ℝ :=
+fun p y => if p = 0 then |y - (2 * ↑⌊y / 2⌋ + 1)| else |y - 2 * ↑(round (y / 2))|
+def Halfspace.H : Fin 2 → ℝ → ℝ :=
+fun p y => if p = 0 then (y ^ 2 + 1 - Halfspace.sd 0 y ^ 2) / 2 else (y ^ 2 - Halfspace.sd 1 y ^ 2) / 2
+def Halfspace.Delta : {n : ℕ} → Fin 2 → (Fin n → ℝ) → ℝ :=
+fun {n} p w =>
+  (1 / 2 - Halfspace.Ex fun x => Halfspace.sd p (Halfspace.lin w x) ^ 2) +
+    if p = 0 then
+      max ((Halfspace.Ex fun x => Halfspace.H 0 (Halfspace.lin w x)) - Halfspace.dot w w) 0 ^ 2 / Halfspace.dot w w
+    else 0
+def Halfspace.IsPair : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} u =>
+  ∃ i j s s',
+    i ≠ j ∧ (s = 1 ∨ s = -1) ∧ (s' = 1 ∨ s' = -1) ∧ u = fun l => (if l = i then s else 0) + if l = j then s' else 0
+Halfspace.large_coefficients : ∃ δ > 0,
+  ∀ (n : ℕ) (a : Fin n → ℝ) (s b σ : ℝ) (T : Finset (Option (Fin n))),
+    b = 1 ∨ b = -1 →
+      0 < σ →
+        have v := fun i => i.elim (-s) a;
+        ∑ i ∈ T, v i ^ 2 = σ ^ 2 →
+          (∀ i ∈ T, |v i| ≤ δ * σ) →
+            (∀ i ∉ T, |v i| ≤ 2 * σ) →
+              have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+              2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+@Halfspace.exists_large : ∀ {δ : ℝ},
+  0 < δ →
+    ∀ (k : ℕ) {s : ℝ},
+      |s| ≤ 2 →
+        ∃ n a σ T,
+          0 < σ ∧
+            have v := fun i => i.elim (-s) a;
+            ∑ i ∈ T, v i ^ 2 = σ ^ 2 ∧ (∀ i ∈ T, |v i| ≤ δ * σ) ∧ (∀ i ∉ T, |v i| ≤ 2 * σ) ∧ k ≤ {i | a i = 2 * σ}.card
+Halfspace.large_coefficients_explicit : ∀ (n : ℕ) (a : Fin n → ℝ) (s b σ : ℝ) (T : Finset (Option (Fin n))),
+  b = 1 ∨ b = -1 →
+    0 < σ →
+      have v := fun i => i.elim (-s) a;
+      ∑ i ∈ T, v i ^ 2 = σ ^ 2 →
+        (∀ i ∈ T, |v i| ≤ 1 / 10 ^ 21 * σ) →
+          (∀ i ∉ T, |v i| ≤ 2 * σ) →
+            have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+            2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.exists_large_explicit : ∀ (k : ℕ) {s : ℝ},
+  |s| ≤ 2 →
+    ∃ n a σ T,
+      0 < σ ∧
+        have v := fun i => i.elim (-s) a;
+        ∑ i ∈ T, v i ^ 2 = σ ^ 2 ∧
+          (∀ i ∈ T, |v i| ≤ 1 / 10 ^ 21 * σ) ∧ (∀ i ∉ T, |v i| ≤ 2 * σ) ∧ k ≤ {i | a i = 2 * σ}.card
+Halfspace.large_coefficients_3000 : ∀ (n : ℕ) (a : Fin n → ℝ) (s b σ : ℝ) (T : Finset (Option (Fin n))),
+  b = 1 ∨ b = -1 →
+    0 < σ →
+      have v := fun i => i.elim (-s) a;
+      ∑ i ∈ T, v i ^ 2 = σ ^ 2 →
+        (∀ i ∈ T, |v i| ≤ 1 / 45000000 * σ) →
+          (∀ i ∉ T, |v i| ≤ 2 * σ) →
+            have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+            2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.exists_large_3000 : ∀ (k : ℕ) {s : ℝ},
+  |s| ≤ 2 →
+    ∃ n a σ T,
+      0 < σ ∧
+        have v := fun i => i.elim (-s) a;
+        ∑ i ∈ T, v i ^ 2 = σ ^ 2 ∧
+          (∀ i ∈ T, |v i| ≤ 1 / 45000000 * σ) ∧ (∀ i ∉ T, |v i| ≤ 2 * σ) ∧ k ≤ {i | a i = 2 * σ}.card
+Halfspace.regular_halfspaces : ∃ δ > 0,
+  ∃ c > 0,
+    ∀ (n : ℕ) (a : Fin n → ℝ),
+      ∑ i, a i ^ 2 = 1 →
+        (∀ (i : Fin n), |a i| ≤ δ) →
+          (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) → 2 / Real.pi + c * ∑ i, a i ^ 4 ≤ Halfspace.W a
+Halfspace.regular_halfspaces_threshold : ∃ δ > 0,
+  ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+    b = 1 ∨ b = -1 →
+      ∑ i, a i ^ 2 = 1 →
+        (∀ (i : Fin n), |a i| ≤ δ) →
+          have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+          2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.regular_halfspaces_explicit : ∀ (n : ℕ) (a : Fin n → ℝ),
+  ∑ i, a i ^ 2 = 1 →
+    (∀ (i : Fin n), |a i| ≤ 1 / 10 ^ 9) →
+      (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) → 2 / Real.pi + 1 / 10 ^ 7 * ∑ i, a i ^ 4 ≤ Halfspace.W a
+Halfspace.regular_halfspaces_threshold_explicit : ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+  b = 1 ∨ b = -1 →
+    ∑ i, a i ^ 2 = 1 →
+      (∀ (i : Fin n), |a i| ≤ 1 / 10 ^ 9) →
+        have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+        2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.regular_halfspaces_3000 : ∀ (n : ℕ) (a : Fin n → ℝ),
+  ∑ i, a i ^ 2 = 1 →
+    (∀ (i : Fin n), |a i| ≤ 1 / 3000) →
+      (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) → 2 / Real.pi + 1 / 10 ^ 7 * ∑ i, a i ^ 4 ≤ Halfspace.W a
+Halfspace.regular_halfspaces_threshold_3000 : ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+  b = 1 ∨ b = -1 →
+    ∑ i, a i ^ 2 = 1 →
+      (∀ (i : Fin n), |a i| ≤ 1 / 3000) →
+        have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+        2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+@Halfspace.exists_regular : ∀ {δ : ℝ},
+  0 < δ → ∃ n a, ∑ i, a i ^ 2 = 1 ∧ (∀ (i : Fin n), |a i| ≤ δ) ∧ ∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0
+@Halfspace.Delta_small : ∀ {n : ℕ} (w : Fin n → ℝ),
+  Halfspace.dot w w ≠ 0 →
+    Halfspace.dot w w ≤ 1 / 2 →
+      Halfspace.Delta 0 w = (Halfspace.Ex fun x => Halfspace.H 0 (Halfspace.lin w x)) ^ 2 / Halfspace.dot w w - 1 / 2
+@Halfspace.pair_sd : ∀ {n : ℕ} {u : Fin n → ℝ} {t : ℝ},
+  Halfspace.IsPair u →
+    0 < t →
+      t ≤ 1 / 2 → (Halfspace.Ex fun x => Halfspace.sd 0 (Halfspace.lin (t • u) x) ^ 2) = 1 / 2 + (1 - 2 * t) ^ 2 / 2
+@Halfspace.pair_H : ∀ {n : ℕ} {u : Fin n → ℝ} {t : ℝ},
+  Halfspace.IsPair u → 0 < t → t ≤ 1 / 2 → (Halfspace.Ex fun x => Halfspace.H 0 (Halfspace.lin (t • u) x)) = t
+@Halfspace.pair_Delta : ∀ {n : ℕ} {u : Fin n → ℝ} {t : ℝ},
+  Halfspace.IsPair u → 0 < t → t ≤ 1 / 2 → Halfspace.Delta 0 (t • u) = 0
+Halfspace.majority_even : ∀ (n : ℕ),
+  Even n →
+    n ≠ 0 →
+      (Halfspace.W fun x => (√↑n)⁻¹) = ↑n * ↑(n.choose (n / 2)) ^ 2 / 4 ^ n ∧
+        (Halfspace.W fun x => (√↑n)⁻¹) < 2 / Real.pi
+Halfspace.majority_odd : ∀ (n : ℕ),
+  Odd n →
+    (2 / Real.pi + 1 / (Real.pi * ↑n) < Halfspace.W fun x => (√↑n)⁻¹) ∧
+      (Halfspace.W fun x => (√↑n)⁻¹) < 2 / Real.pi + 1 / (Real.pi * (↑n - 1 / 2))
+'Halfspace.large_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.exists_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.large_coefficients_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.exists_large_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.large_coefficients_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.exists_large_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces_threshold_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.regular_halfspaces_threshold_3000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.exists_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Delta_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.pair_sd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.pair_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.pair_Delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.majority_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.majority_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.flat_threshold : ∀ {m : ℕ} (a : Fin m → ℝ) (s b : ℝ) (k : Option (Fin m) → ℝ),
+  b = 1 ∨ b = -1 →
+    (∀ (i : Option (Fin m)), k i = 0 ∨ k i = 1 ∨ k i = -1) →
+      (∃ i, k i ≠ 0) →
+        (∀ (x : Halfspace.Cube m),
+            have K := k none + Halfspace.lin (fun i => k (some i)) x;
+            have f := if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+            K ≠ 0 → f = K.sign) →
+          have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+          2 / Real.pi < Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+@Halfspace.flat_radius : ∀ {m n : ℕ} (k : Option (Fin m) → ℝ) (c : Fin m → ℝ) (t b r : ℝ),
+  b = 1 ∨ b = -1 →
+    (∀ (i : Option (Fin m)), k i = 0 ∨ k i = 1 ∨ k i = -1) →
+      (∃ i, k i ≠ 0) →
+        ∑ i, |k i| = ↑n →
+          0 < r →
+            (|t| + ∑ i, |c i| < r * if Even n then 2 else 1) →
+              have a := (r • fun i => k (some i)) + c;
+              have s := t - r * k none;
+              have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+              2 / Real.pi < Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+Halfspace.flat_example : ∃ a s b k,
+  (b = 1 ∨ b = -1) ∧
+    (∀ (i : Option (Fin 3)), k i = 0 ∨ k i = 1 ∨ k i = -1) ∧
+      (∃ i, k i ≠ 0) ∧
+        ∀ (x : Halfspace.Cube 3),
+          have K := k none + Halfspace.lin (fun i => k (some i)) x;
+          have f := if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+          K ≠ 0 → f = K.sign
+'Halfspace.flat_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.flat_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.flat_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.FlatCert.cert6' depends on axioms: [propext, Classical.choice]
+'Halfspace.FlatCert.cert8' depends on axioms: [propext, Classical.choice]
+'Halfspace.FlatCert.cert10' depends on axioms: [propext, Classical.choice]
+def Halfspace.dimBound : ℕ → ℕ :=
+fun q =>
+  have r := 10 ^ 40 * (q + 1);
+  16 * r ^ 20 + r ^ 8 + 1
+Halfspace.bounded_dimension_reduction : ∀ (c : ℝ),
+  0 < c →
+    (∀ n ≤ Halfspace.dimBound ⌈1 / c⌉₊,
+        ∀ (a : Fin n → ℝ),
+          ∑ i, a i ^ 2 = 1 →
+            (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) → 2 / Real.pi + c * ∑ i, a i ^ 4 ≤ Halfspace.W a) →
+      (∀ (n : ℕ) (a : Fin n → ℝ),
+          ∑ i, a i ^ 2 = 1 →
+            (∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0) →
+              2 / Real.pi + min (c / 2) (1 / 10 ^ 7) * ∑ i, a i ^ 4 ≤ Halfspace.W a) ∧
+        ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+          b = 1 ∨ b = -1 →
+            have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+            2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+'Halfspace.bounded_dimension_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.tieProb : ℕ → ℝ :=
+fun n => ↑(n.choose (n / 2)) / ↑(2 ^ n)
+Halfspace.majority_on_ties : ∀ (n q : ℕ),
+  Even n →
+    2 ≤ n →
+      Odd q →
+        have a := Fin.append (fun x => 1) fun x => 1 / (↑q + 1);
+        (∀ (x : Halfspace.Cube (n + q)), Halfspace.lin a x ≠ 0) ∧
+          Halfspace.W a = Halfspace.tieProb n ^ 2 * (↑n + ↑q * Halfspace.tieProb (q - 1) ^ 2)
+Halfspace.majority_on_ties_limit : ∀ (n : ℕ),
+  Filter.Tendsto (fun j => Halfspace.tieProb n ^ 2 * (↑n + ↑(2 * j + 1) * Halfspace.tieProb (2 * j) ^ 2)) Filter.atTop
+    (nhds (Halfspace.tieProb n ^ 2 * (↑n + 2 / Real.pi)))
+Halfspace.majority_on_ties_excess : Filter.Tendsto
+  (fun j => ↑(2 * j) * (Halfspace.tieProb (2 * j) ^ 2 * (↑(2 * j) + 2 / Real.pi) - 2 / Real.pi)) Filter.atTop
+  (nhds (2 / Real.pi * (2 / Real.pi - 1 / 2)))
+Halfspace.uncovered_seven : have a := ![4, 3, 2, 2, 2, 1, 1];
+(∀ (x : Halfspace.Cube 7), Halfspace.lin a x ≠ 0) ∧
+  ∀ (k : Option (Fin 7) → ℝ),
+    (∀ (i : Option (Fin 7)), k i = 0 ∨ k i = 1 ∨ k i = -1) →
+      (∃ i, k i ≠ 0) →
+        ∃ x,
+          have K := k none + Halfspace.lin (fun i => k (some i)) x;
+          K ≠ 0 ∧ (Halfspace.lin a x).sign ≠ K.sign
+'Halfspace.majority_on_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.majority_on_ties_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.majority_on_ties_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.uncovered_seven' depends on axioms: [propext, Classical.choice, Quot.sound]

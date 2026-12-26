@@ -1,0 +1,84 @@
+\section{Large coefficients}\label{sec:large}
+
+We prove Theorem~\ref{thm:large}. After scaling $\sigma=1$. Let
+\[
+ S=a\cdot x-s,\qquad V=\sum_{i=0}^nv_i^2\ge1,\qquad q=\sum_{i\in T}v_i^4\le\delta^2,\qquad\beta=\frac1{V^2}\sum_{i\notin T}v_i^4 .
+\]
+We have $f(x)S(x)=\abs{S(x)}$ for all $x$, also on the ties. By the Cauchy--Schwarz inequality
+\begin{equation}\label{eq:W1}
+ (\E\abs S)^2\le V\,W^{\le1}(f).
+\end{equation}
+Since $\E\abs S$ does not change if $s$ gets an independent random sign, \eqref{eq:int} gives $\E\abs S=\frac2\pi\int_0^\infty(1-\prod_{i=0}^n\cos(tv_i))t^{-2}dt$. We replace the factors with $i\in T$ by $e^{-t^2/2}$. By Lemma~\ref{lem:replace} for the vector $(v_i)_{i\in T}$ this changes the integral by at most $12q$, because the other factors are at most~$1$. If we denote the other entries by $c_1,\dots,c_m$, then
+\begin{equation}\label{eq:transfer}
+ \E\abs S\ge\frac2\pi\int_0^\infty\Bigl(1-e^{-t^2/2}\prod_{i=1}^m\cos(tc_i)\Bigr)\frac{dt}{t^2}-8q .
+\end{equation}
+The integral is $\E\abs{g+\sum c_ix_i}$ with a standard normal variable~$g$. For it we have the following lower bound, which is the main point.
+
+\begin{proposition}\label{prop:gain}
+Let $c\in\R^m$ with $\abs{c_i}\le2$ for all $i$ and let $V=1+\abs c^2$. If $1.57\,c_i^2\le V$ for all~$i$, then
+\[
+ \frac2\pi\int_0^\infty\Bigl(1-e^{-t^2/2}\prod_{i=1}^m\cos(tc_i)\Bigr)\frac{dt}{t^2}\ge\kappa\sqrt V\,\Bigl(1+\frac{8\cdot10^{-5}}{V^2}\sum_ic_i^4\Bigr).
+\]
+\end{proposition}
+
+For $m=1$ a bound of this kind without the gain is~\cite[Lemma~3]{Xie}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}, given Proposition~\ref{prop:gain}]
+Suppose that $W^{\le1}(f)<\frac2\pi$. Then $\E\abs S<\kappa\sqrt V$ by~\eqref{eq:W1}. Since $\E\abs S\ge\abs{v_i}$ for all~$i$, we get $v_i^2<\frac2\pi V$ and $1.57\,v_i^2\le V$. By~\eqref{eq:transfer} and Proposition~\ref{prop:gain}, $8\cdot10^{-5}\,\kappa\sqrt V\,\beta<8q\le8\delta^2$. For $\delta=\bigcut$ this means
+\begin{equation}\label{eq:betasmall}
+ \sqrt V\,\beta\le6.3\cdot10^{-11}.
+\end{equation}
+
+\emph{If $\beta\le10^{-14}$}, then $v_i^4\le\beta V^2$ for $i\notin T$ and $v_i^2\le\delta^2\le\delta^2V$ for $i\in T$. So all $v_i^2$, and in particular $s^2$, are at most $10^{-7}V$. Hence $\abs a^2=V-s^2\ge0.9\,V$ and $\max\abs{a_i}\le\cut\abs a$. Now Theorem~\ref{thm:cut}(ii) for $a/\abs a$ and $s/\abs a$ gives $W^{\le1}(f)\ge\frac2\pi$, a contradiction.
+
+\emph{If $\beta>10^{-14}$}, then $\sqrt V\le7000$ by~\eqref{eq:betasmall}. We show that $\E\abs S\ge\kappa\sqrt V$, which is also a contradiction. Consider the unit vector $a^\circ=v/\sqrt V$, with $\phi$ and $D$ as in Section~\ref{sec:cut}. The sum $\beta^\circ$ of the fourth powers of its entries is between $10^{-14}$ and $7\cdot10^{-11}$, and so its entries are at most~$0.003$. As in the proof of Lemma~\ref{lem:resid},
+\[
+ \frac{\E\abs S}{\sqrt V}\ge\kappa\Bigl(1+\frac{\beta^\circ}{12}\Bigr)-\frac2\pi\Bigl(\frac{15}{288}\sqrt{\frac\pi2}\,(\beta^\circ)^2+\int_{1/0.003}^\infty\frac{\phi(t)}{t^2}dt\Bigr).
+\]
+It is enough to show that the integral is less than $0.099\,\beta^\circ$, because $\frac2\pi\cdot0.1<\frac\kappa{12}$. The regular part has no resonance for a very long time, and this keeps the product small.
+\begin{itemize}
+\item For $t\le105\,000$ we have $D(t)\ge15$. Otherwise $t^2\beta^\circ\ge1$ by~\cite[Lemma~4.1]{P1}, but $105\,000^2\cdot7\cdot10^{-11}<0.78$.
+\item For $105\,000\le t\le t_1:=1.2\cdot10^8$ let $u=t/\sqrt V$. Then $15\le u\le t_1$. If $\abs y\le\delta$, then $u\abs y$ and $\pi-u\abs y$ are both at least $15\abs y$. So the entries with $i\in T$ alone give $D(t)^2\ge15^2\sum_{i\in T}v_i^2=15^2$.
+\item In these two ranges $\abs{\phi(t)}\le e^{-15^2/2}<10^{-16}$, which contributes less than $0.001\,\beta^\circ$.
+\item For $t\ge t_1$ we use Jensen's inequality and the periods $\pi/\abs{a^\circ_i}$, as for Lemma~\ref{lem:replace}. This part is at most $\sqrt{2\pi}\bigl(t_1^{-2}+\frac13\sqrt{\beta^\circ}\,t_1^{-1}\bigr)\le0.09\,\beta^\circ$, because $t_1\sqrt{\beta^\circ}\ge12$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gain}]
+\emph{One coefficient at a time.} We may assume $c_i\ne0$. Let $H=\abs c^2$. By the inequality of the weighted means
+\[
+ \prod_i\abs{\cos(tc_i)}\le\sum_i\frac{c_i^2}H\,\abs{\cos(tc_i)}^{H/c_i^2} .
+\]
+So it is enough to estimate the integral for each term on the right. We substitute $y=t\abs{c_i}$ and put $\nu=H/c_i^2\ge1$ and $A=V/c_i^2=\nu+c_i^{-2}$. We have to show that
+\begin{equation}\label{eq:one}
+ I_A(\nu):=\frac2\pi\int_0^\infty\Bigl(1-e^{-(A-\nu)y^2/2}\abs{\cos y}^\nu\Bigr)\frac{dy}{y^2}\ge\kappa\sqrt A\Bigl(1+8\cdot10^{-5}\frac\nu{A^2}\Bigr).
+\end{equation}
+Indeed the weighted sum of $\abs{c_i}\kappa\sqrt A(1+8\cdot10^{-5}\nu A^{-2})$ is the right side of the proposition, because $\nu A^{-2}=Hc_i^2V^{-2}$. Here we know $A\ge1.57$ and $A-\nu=c_i^{-2}\ge\frac14$. Let $\bar n=A-\frac14\ge1.32$, so that $\nu\le\bar n$. The function that is subtracted in~\eqref{eq:one} is the geometric mean, with the weights $1-\frac\nu{\bar n}$ and $\frac\nu{\bar n}$, of the functions for $\nu=0$ and for $\nu=\bar n$. So $I_A(\nu)\ge(1-\frac\nu{\bar n})I_A(0)+\frac\nu{\bar n}I_A(\bar n)$, and $I_A(0)=\kappa\sqrt A$. Hence it suffices to prove~\eqref{eq:one} for $\nu=\bar n$.
+
+\emph{The integral with the largest exponent.} We show that
+\begin{equation}\label{eq:smooth}
+ I_A(\bar n)=\frac2\pi\int_0^\infty\Bigl(1-e^{-y^2/8}\abs{\cos y}^{\bar n}\Bigr)\frac{dy}{y^2}\ge\Bigl(\bar n+\frac\kappa2\Bigr)p_{\bar n}
+\end{equation}
+with $p_{\bar n}$ from~\eqref{eq:pn}. By~\eqref{eq:fold} the integral without the factor $e^{-y^2/8}$ is $\bar np_{\bar n}$. The difference is
+\[
+ \frac2\pi\int_0^\infty\abs{\cos y}^{\bar n}\,\frac{1-e^{-y^2/8}}{y^2}dy=\frac2\pi\int_0^{1/2}\varrho\int_0^\infty\abs{\cos y}^{\bar n}e^{-\varrho^2y^2/2}dy\,d\varrho .
+\]
+We claim that for $0<\varrho\le\frac12$ the inner integral is at least $p_{\bar n}\int_0^\infty e^{-\varrho^2y^2/2}dy=p_{\bar n}\sqrt{\pi/2}/\varrho$. This implies~\eqref{eq:smooth}. To prove it, we add the values of $e^{-\varrho^2y^2/2}$ over $y+\pi\Z$. By Poisson's summation formula the sum is a constant times $1+2\sum_{j\ge1}e^{-2j^2/\varrho^2}\cos(2jy)$. Since $\abs{\cos2jy-\cos2jy'}\le j^2\abs{\cos2y-\cos2y'}$ and $\sum_{j\ge2}j^2e^{-2j^2/\varrho^2}\le e^{-2/\varrho^2}$, it decreases on $[0,\frac\pi2]$, as $\cos^{\bar n}y$ does. By Chebyshev's inequality for two decreasing functions, the mean of the product is at least the product of the means.
+
+\emph{Wallis' product.} It remains to show that $(\bar n+\frac\kappa2)p_{\bar n}\ge\kappa\sqrt A(1+8\cdot10^{-5}\bar nA^{-2})$ with $A=\bar n+\frac14$. By~\eqref{eq:R} for $t=\bar n+2$ and the recurrence in~\eqref{eq:pn},
+\[
+ \frac{\kappa^2}{p_{\bar n}^2}\le Q(\bar n):=\Bigl(\frac{\bar n+1}{\bar n+2}\Bigr)^2R(\bar n+2).
+\]
+For $\bar n\ge1.32$ one has
+\begin{equation}\label{eq:poly}
+ (\bar n+0.3989)^2\ge\bigl(\bar n+\tfrac14\bigr)\bigl(Q(\bar n)+0.0004\bigr),
+\end{equation}
+since after multiplication by $(\bar n+2)^2(\bar n+\frac52)$ the difference of the two sides is a polynomial in $\bar n-1.32$ with positive coefficients. As $\frac\kappa2>0.3989$ and $Q(\bar n)\le1.5A$, this gives
+\[
+ \Bigl(\bar n+\frac\kappa2\Bigr)^2p_{\bar n}^2\ge\kappa^2A\Bigl(1+\frac{0.0004}{1.5A}\Bigr)\ge\kappa^2A\Bigl(1+8\cdot10^{-5}\,\frac{\bar n}{A^2}\Bigr)^2 .\qedhere
+\]
+\end{proof}
+
+Some smoothing by the normal variable is necessary here. For even $\nu$ and $A=\nu$ we have $I_A(\nu)=\nu p_\nu<\kappa\sqrt\nu$ by~\eqref{eq:fold} and~\eqref{eq:zero}. The bound $\abs{c_i}\le2$ provides the factor $e^{-y^2/8}$ in~\eqref{eq:smooth}.
+
+\emph{Examples.} The assumptions of Theorem~\ref{thm:large} can be satisfied with $m$ coefficients $a_i=2$ for every~$m$, and for every threshold with $\abs s\le2$: take $\sigma=1$ and add sufficiently many equal coefficients with the square sum~$1$.

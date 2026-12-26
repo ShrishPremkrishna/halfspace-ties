@@ -1,0 +1,69 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,alltt,tikz,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Fourier weight of halfspaces: ties of majority and large coefficients},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+% The two cutoffs, each with the name of its Lean theorem.
+\newcommand{\cut}{\frac1{3000}}                 % h in Theorem 1.3
+\newcommand{\cutname}{regular\_halfspaces\_3000}
+\newcommand{\cutthname}{regular\_halfspaces\_threshold\_3000}
+\newcommand{\bigcut}{\frac1{45\,000\,000}}      % delta in Theorem 1.4; the numbers in its proof belong to this value
+\newcommand{\bigname}{large\_coefficients\_3000}
+\newcommand{\bigexname}{exists\_large\_3000}
+% The reduction to bounded dimension can be left out: \reductionfalse.
+\newif\ifreduction\reductiontrue
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\sN}{\sqrt N}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\newcommand{\near}[1]{\lVert#1\rVert}
+\newcommand{\step}[1]{\subsection*{#1}}
+
+\title{The Fourier weight of halfspaces: ties of majority and large coefficients}
+\author{Shrish Premkrishna}
+\date{December 26, 2026}
+\subjclass[2020]{Primary 06E30; Secondary 60E15, 60G50, 68V20}
+\keywords{halfspace, linear threshold function, majority, Fourier weight, Rademacher sum, critical index, Lean}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+A conjecture usually attributed to Benjamini, Kalai and Schramm says that every halfspace on the discrete cube has Fourier weight at least $2/\pi$ on degrees $0$ and~$1$. The conjecture remains open. We prove it for three classes of halfspaces. The first consists of all halfspaces that agree with the majority of some of the bits whenever these bits have a strict majority. How the ties are broken, and how many other bits take part in this, is arbitrary. Majorities of an even number of bits are the critical case, since their weight without the ties is a little below the bound. The second class consists of the halfspaces whose coefficients are at most $\cut$ of the norm of the coefficient vector, with any threshold; an earlier paper had an absolute constant without a value. In the third class, where the threshold counts as one of the coefficients, a part of them is small compared with its norm~$\sigma$, and all others, in any number, are at most~$2\sigma$.
+\ifreduction
+Finally, if the bound holds with a surplus of $c$ times the sum of the fourth powers of the coefficients in dimensions up to an explicit number $n(c)$, then the conjecture holds in all dimensions.
+\fi
+All theorems have been formally verified in Lean.
+\end{abstract}
+\maketitle
+
+\input{intro}
+\input{majority}
+\input{cutoff}
+\input{large}
+\ifreduction\input{reduction}\fi
+\input{formal}
+\input{bib}
+\end{document}

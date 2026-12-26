@@ -1,0 +1,166 @@
+\section{Introduction}\label{sec:intro}
+
+Let $x$ be uniform on $\{-1,1\}^n$. For a function $f$ on the cube with values in $[-1,1]$ let
+\[
+ W^{\le1}(f)=(\E f)^2+\sum_{i=1}^n(\E f(x)x_i)^2
+\]
+be its Fourier weight on degrees $0$ and~$1$. A \emph{halfspace}, or linear threshold function, is a function $\sgn(a\cdot x-s)$ with $a\in\R^n$ and $s\in\R$, where $\sgn0=0$. The points $x$ of the cube with $a\cdot x=s$ are called \emph{ties}. We give a halfspace the values $\pm1$ and fix one sign $b\in\{-1,1\}$ for all ties:
+\begin{equation}\label{eq:f}
+ f(x)=\sgn(a\cdot x-s)\ \text{ if }a\cdot x\ne s,\qquad f(x)=b\ \text{ if }a\cdot x=s .
+\end{equation}
+
+\begin{conjecture}
+Every halfspace $f$ as in~\eqref{eq:f} satisfies $W^{\le1}(f)\ge\frac2\pi$.
+\end{conjecture}
+
+This is Conjecture~5.3 in the book of O'Donnell~\cite{OD}, and it is usually attributed to Benjamini, Kalai and Schramm~\cite[Remark~3.7]{BKS}, who conjectured that among the weighted majority functions the one with equal weights minimizes the sum of the squared influences. Majority functions show that $\frac2\pi$ would be best possible. The conjecture is open, and it remains open after this paper. We prove it for three classes of halfspaces, which are described by Theorems~\ref{thm:maj}, \ref{thm:cut} and~\ref{thm:large}.
+
+\step{Majority, with any rule for the ties}
+
+\begin{theorem}\label{thm:maj}
+Let $f$ be a halfspace as in~\eqref{eq:f}. Let $k_0,k_1,\dots,k_n\in\{-1,0,1\}$, not all of them zero, and let $K(x)=k_0+\sum_{i=1}^nk_ix_i$. If $f(x)=\sgn K(x)$ for all $x$ with $K(x)\ne0$, then
+\[
+ W^{\le1}(f)>\frac2\pi .
+\]
+\end{theorem}
+
+In words: choose a nonempty set of bits, and for each of them one of its two orientations. A constant is allowed as one of the bits. If the halfspace agrees with the majority of these bits whenever they have a strict majority, then the conjecture is true for it, with strict inequality. If the number of chosen bits is even, they can be tied. On the ties every affine threshold rule is allowed, and it can use any number of other bits.
+
+A simple sufficient condition is that the coefficients on a block are almost equal.
+
+\begin{corollary}\label{cor:block}
+Let $k_0,\dots,k_n\in\{-1,0,1\}$ with $M=\sum_{i=0}^n\abs{k_i}\ge1$, and let $r>0$, $c\in\R^n$ and $t\in\R$. Let $f$ be as in~\eqref{eq:f} with $a_i=rk_i+c_i$ and $s=t-rk_0$. If
+\[
+ \abs t+\sum_{i=1}^n\abs{c_i}<
+ \begin{cases}2r&\text{for even }M,\\ r&\text{for odd }M,\end{cases}
+\]
+then $W^{\le1}(f)>\frac2\pi$.
+\end{corollary}
+
+For example, let $k_0=t=0$. Then the coefficients are $\pm r$ on a block of $M$ bits, up to small errors, the other coefficients are arbitrary, and the condition is that the errors and the other coefficients have a sum of absolute values below $2r$ or~$r$. The corollary follows from the theorem, because $a\cdot x-s=rK(x)+c\cdot x-t$ and $\abs{K(x)}\ge2$ or $1$ whenever $K(x)\ne0$.
+
+Even blocks of equal coefficients are the critical case of the conjecture. Let $n$ be even and let $f_0=\sgn(x_1+\dots+x_n)$, with the value $0$ on the ties. Then
+\begin{equation}\label{eq:zero}
+ W^{\le1}(f_0)=np_n^2<\frac2\pi,\qquad p_n=2^{-n}\binom n{n/2},
+\end{equation}
+and by Wallis' product the deficit is about $\frac1{\pi n}$. So the bound can only come from the ties. If the form that decides on the ties is $V$, then
+\begin{equation}\label{eq:weight}
+ W^{\le1}(f)=p_n^2\bigl(n+\abs{\chi}^2\bigr),
+\end{equation}
+where $\chi$ is the vector of the correlations of $\sgn V$ with all bits, conditioned on a tie (Section~\ref{sec:slice}). What has to be proved is that
+\begin{equation}\label{eq:need}
+ \abs\chi^2>\frac2{\pi p_n^2}-n,
+\end{equation}
+where the right side is between $\frac12$ and $0.55$ and tends to~$\frac12$. This is a statement like the conjecture itself, but on the slice $x_1+\dots+x_n=0$ and with a smaller constant. There is not much room. If the ties are decided by the majority of an odd number $q$ of other bits, then $\abs\chi^2=qp_{q-1}^2$, which decreases to $\frac2\pi$ as $q\to\infty$. So for large $n$ and~$q$ the excess of $W^{\le1}(f)$ over $\frac2\pi$ is about $\frac2\pi(\frac2\pi-\frac12)\frac1n\approx\frac{0.087}n$.
+
+\step{Small coefficients, with an explicit cutoff}
+Halfspaces with small coefficients are often called \emph{regular}. In~\cite{P1} we proved the conjecture for $\abs a=1$ and $\max\abs{a_i}\le\delta$ with an absolute constant $\delta>0$. That proof is by compactness and gives no value for~$\delta$. Here we give one.
+
+\begin{theorem}\label{thm:cut}
+Let $a\in\R^n$ with $\sum a_i^2=1$ and $\max\abs{a_i}\le\cut$.
+\begin{enumerate}
+\item If $a\cdot x\ne0$ for all $x\in\{-1,1\}^n$, then $f(x)=\sgn(a\cdot x)$ satisfies
+\[
+ \sum_{i=1}^n(\E f(x)x_i)^2\ge\frac2\pi+10^{-7}\sum_{i=1}^na_i^4 .
+\]
+\item If $s\in\R$ and $b\in\{-1,1\}$ are arbitrary, then the function $f$ in~\eqref{eq:f} satisfies $W^{\le1}(f)\ge\frac2\pi$.
+\end{enumerate}
+\end{theorem}
+
+\step{Large coefficients beside a regular part}
+We write the threshold and the coefficients as one list, $v=(v_0,\dots,v_n)=(-s,a_1,\dots,a_n)$.
+
+\begin{theorem}\label{thm:large}
+Let $\delta=\bigcut$, and let $f$ be as in~\eqref{eq:f}. Suppose that there are a set $T\subseteq\{0,\dots,n\}$ and a number $\sigma>0$ with
+\[
+ \sum_{i\in T}v_i^2=\sigma^2,\qquad\abs{v_i}\le\delta\sigma\quad(i\in T),\qquad\abs{v_i}\le2\sigma\quad(i\notin T).
+\]
+Then $W^{\le1}(f)\ge\frac2\pi$.
+\end{theorem}
+
+The number of large coefficients is not bounded. For all $m\in\mathbb N$ and $\abs s\le2$ there are examples in which at least $m$ of the coefficients $a_i$ are equal to~$2\sigma$ (Section~\ref{sec:large}).
+
+\ifreduction
+\step{Reduction to bounded dimension}
+The last result is conditional. For $c>0$ let
+\begin{equation}\label{eq:nc}
+ n(c)=16r^{20}+r^8+1,\qquad r=10^{40}\Bigl(\Bigl\lceil\frac1c\Bigr\rceil+1\Bigr).
+\end{equation}
+
+\begin{theorem}\label{thm:red}
+Let $c>0$. Suppose that for all $n\le n(c)$ and all $a\in\R^n$ with $\sum a_i^2=1$ and $a\cdot x\ne0$ on the cube, the function $f=\sgn(a\cdot x)$ satisfies
+\begin{equation}\label{eq:hyp}
+ \sum_{i=1}^n(\E f(x)x_i)^2\ge\frac2\pi+c\sum_{i=1}^na_i^4 .
+\end{equation}
+Then~\eqref{eq:hyp} is true for all $n$ with $\min(\frac c2,10^{-7})$ in place of~$c$, and every halfspace $f$ as in~\eqref{eq:f}, in every dimension, satisfies $W^{\le1}(f)\ge\frac2\pi$.
+\end{theorem}
+
+The formula~\eqref{eq:nc} is an essential part of the statement. With ``there is an $n(c)$'' in its place the theorem would be true for trivial reasons: if the conclusion fails, it fails in some dimension, and one could take that dimension for~$n(c)$. The number $n(c)$ is chosen for a short proof and is far too large for a computation.
+\fi
+
+\step{Which halfspaces are covered}
+Figure~\ref{fig:cover} shows the three conditions. Theorem~\ref{thm:cut} is about lists in which every entry is small. Theorem~\ref{thm:large} allows large entries next to a part of small ones, as long as they are not larger than twice the norm of that part. In both cases the sum has a nearly normal part, and this part is not negligible. Theorem~\ref{thm:maj} needs no small entries. It covers a list that starts with a block of almost equal entries, if this block decides whenever it is not tied. What follows after the block can be very irregular. The simplest case is a pair, $a=(1,1,a_3,\dots,a_n)$ with $\sum_{i\ge3}\abs{a_i}<2$.
+\ifreduction Theorem~\ref{thm:red} does not cover any single halfspace.\fi
+
+Not covered are, first of all, the halfspaces of small dimension with coefficients of several different sizes, such as $\sgn(4x_1+3x_2+2x_3+2x_4+2x_5+x_6+x_7)$. This function does not agree with any majority in the sense of Theorem~\ref{thm:maj}, which is a check of the $3^8-1$ possible choices of the~$k_i$. Second, there are lists in which the entries decrease over many scales, or in which a regular part comes after entries that are much larger than its norm, unless a block decides as above. The weight of a single halfspace of small dimension can be computed. For the example above it is $\frac{173}{256}>\frac2\pi$. For the class of all these halfspaces the best bound that we know is $\frac{625}{1024}$ by Eriksson~\cite{Er3}.
+
+\begin{figure}[b]
+\centering
+\begin{tikzpicture}[x=.17cm,y=.62cm,every node/.style={font=\footnotesize}]
+ \newcommand{\bars}[1]{\foreach \h [count=\i] in {#1} \fill[black!55] (\i,0) rectangle ++(.7,\h);}
+ \begin{scope}
+  \draw (.5,0)--(18,0); \bars{.24,.24,.23,.22,.22,.21,.2,.2,.19,.18,.18,.17,.16,.15,.14,.13}
+  \node[align=center] at (9,-.75) {all entries small\\Theorem \ref{thm:cut}};
+ \end{scope}
+ \begin{scope}[xshift=3.6cm]
+  \draw (.5,0)--(18,0); \bars{2,1.8,1.6,1.1,.8,.12,.12,.12,.12,.12,.12,.12,.12,.12,.12,.12}
+  \draw[densely dotted] (.5,2)--(18,2) node[right,inner sep=1pt] {$2\sigma$};
+  \node[align=center] at (9,-.75) {large ones, regular part\\Theorem \ref{thm:large}};
+ \end{scope}
+ \begin{scope}[xshift=7.6cm]
+  \draw (.5,0)--(18,0); \bars{1.6,1.6,1.55,1.55,1.5,1.5,.8,.4,.25,.1,.05}
+  \node[align=center] at (9,-.75) {a block that decides\\Theorem \ref{thm:maj}};
+ \end{scope}
+ \begin{scope}[xshift=11.2cm]
+  \draw (.5,0)--(18,0); \bars{2,1.5,1,1,1,.5,.5}
+  \node[align=center] at (9,-.75) {several sizes\\open};
+ \end{scope}
+\end{tikzpicture}
+\caption{The absolute values of the entries of the list $(-s,a_1,\dots,a_n)$ in decreasing order, for typical halfspaces in the three classes and for one that is not covered.}
+\label{fig:cover}
+\end{figure}
+
+\step{What was known}
+For all halfspaces, Gotsman and Linial~\cite{GL} observed that $W^{\le1}(f)\ge\frac12$, De, Diakonikolas and Servedio~\cite{DDS} proved $\frac12+c$, Fang and Wang~\cite{FW} obtained $0.55100929$, and Eriksson~\cite{Er3} obtained $\frac{625}{1024}>0.6103$. For small coefficients the bound $\frac2\pi$ was known up to an error term (\cite[Theorem~5.16]{OD}, \cite{MORS}, \cite{Gopi}). By the results of Yu~\cite{Yu1,Yu2}, Xie~\cite{Xie}, Ky and Dang~\cite{KD} and Eriksson~\cite{Er0,Er2} the error is of the order of $\sum a_i^4$. Among these, \cite{Xie} and~\cite{Er0} are explicit for all unit vectors, and they imply $W^{\le1}(\sgn(a\cdot x))\ge\frac2\pi(1-\frac12\sum a_i^4)$. The introduction of~\cite{P1} has the details. We have not found an earlier bound $\frac2\pi$, without an error term, for a class of halfspaces with an explicit condition on the size of the coefficients.
+
+\emph{On ties.} For the majority of an odd number of bits, and for an even block whose ties are decided by the majority of three further bits, the bound $\frac2\pi$ is known: the first is classical, and in the second case Biswas and Sarkar~\cite{BS} computed the weight exactly and proved that it decreases to~$\frac2\pi$. (The case of five bits is Jain's example~\cite{Jain}.) If the ties of an even block of $n$ bits are decided by a linear form in the same $n$ bits, then the sharp $L_1$ Khintchine inequality on the slice $x_1+\dots+x_n=0$ of Ivanisvili and Xie~\cite[Theorem~3]{IX} gives $\abs\chi^2\ge\frac12(1-(n-1)^{-2})$, and hence $W^{\le1}(f)\ge\frac2\pi-O(n^{-2})$ by~\eqref{eq:weight}. The missing part is small, but the inequality is sharp, so that a second direction is needed. For $p\ge2$ Khintchine inequalities on the slice go back to Spektor~\cite{Sp}. As far as we know, the strict inequality for every affine threshold rule on the ties is new.
+
+That even blocks are critical is well known. Fang and Wang~\cite[Appendix~B]{FW} show that $\E\abs{a\cdot x}$ has strict local minima at vectors with an even number of equal coefficients. The formula~\eqref{eq:weight} for weights that are a tiny perturbation of $(1,\dots,1)$ is stated in a note by the user Harry-Jing on the page of this problem at Left to Solve~\cite{HJ}, together with the lower bound for $\abs\chi^2$ that is needed and with numerical values between $0.67$ and~$0.71$. The same note says that the infimum in the conjecture is decided by the ties. In~\cite[Lemmas~4 and~5]{Er3} the weight is bounded from below by two orthogonal projections, one of them on the ties of the first form, and flat vectors with $2$, $4$, $6$, $8$ and $10$ entries appear in Theorem~2 there. For two and four bits, and for the closest pairs of coefficients, we use a bound for all halfspaces like that of Fang and Wang~\cite[Theorem~4]{FW}. We prove the weaker bound $0.74^2=0.5476$ by their method, because it is sufficient and because the formal proof is self-contained.
+
+\emph{On large coefficients.} The idea to separate a regular tail of the coefficients from a head is due to Servedio~\cite{Se}, and it was developed further by Diakonikolas and Servedio~\cite{DS}. In~\cite[Sections~5 and~6]{DDS} it is used for this problem, with errors that tend to zero with~$\delta$. For a single large coefficient, Xie~\cite[Lemmas~2 and~3]{Xie} proves lower bounds for $\E\abs{a\cdot x}$ of the form that we use in Section~\ref{sec:large}: the cosine of the large coefficient is kept, and the others are replaced by a normal factor. The replacement is a first-moment version of the central limit theorem with an error of the order of $\sum_{i\in T}v_i^4$. This order is known, uniformly in the shift, from~\cite[Supplement, Theorem~III.3.1]{KD}, and the sharp bound for the distribution functions is~\cite[Theorem~1.1]{Fo}. What we add is a gain of fourth order for any number of large coefficients below $2\sigma$, which pays for this error.
+
+\ifreduction
+\emph{On the reduction.} Theorem~\ref{thm:red} rests on an idea of De, Diakonikolas and Servedio. In the proof of~\cite[Theorem~4]{DDS} they show that for every halfspace and every $\varepsilon>0$ there is one in $O(\varepsilon^{-24})$ dimensions whose weight differs by at most~$\varepsilon$. A long head is truncated as in~\cite{Se}; otherwise Theorems~57 and~61 there replace the tail by one normal variable, and Theorem~66 replaces this variable by equal signs. An implication like Theorem~\ref{thm:red} follows from this and from~\cite{P1} in a few lines: if all coefficients are small, there is nothing to do, and otherwise $\sum a_i^4$ is bounded from below, so that the surplus pays for the error. We carry this out with explicit and smaller errors, which gives the formula for $n(c)$.
+\fi
+
+\step{The ideas of the proofs}
+\emph{Theorem~\ref{thm:maj}.} By~\eqref{eq:weight} we have to bound $\abs\chi$ from below for a linear form $V$ of norm one on the slice, with free bits added. Since $\abs\chi\ge\E V\sgn V=\E\abs V$, a Khintchine inequality on the slice gives almost what is needed: the best constant there~\cite{IX} is about $\frac1{\sqrt2}$, with near equality if $V$ is a multiple of the difference of two bits, and this just fails. If $\abs\chi$ is too small, then $\E\abs V$ is almost minimal, and this forces $\abs V$ to be close to $0$ or to a constant $d\approx\sqrt2$ most of the time. So $\cos(2\pi V/d)$ is close to~$1$ on average. This is a statement about a characteristic function, and it implies that $V$ is close to $\frac d2$ times an integer form. A parity argument and a bound for the length show that the integer form is $\pm x_i\pm x_j$. But in this case the ties of $x_i\pm x_j$ are again broken by the rest of~$V$, and this gives a second direction, orthogonal to the first, with enough weight. For $n\ge12$ the argument has room, for $n=2$ and $n=4$ the slice is so small that one can look at all its points, and for $n=6,8,10$ the last step is a finite certificate with integer entries.
+
+\emph{Theorem~\ref{thm:cut}.} As in~\cite{P1}, the weight in the direction of $a$ can fall below $\frac2\pi$ only because of a resonance: a time $t$ at which $ta$ is close to $\pi\Z^n$. We replace the compactness argument by a list of all resonances up to a bounded number of times the first one. Two observations keep the numbers small. Only resonances with an \emph{even} integer vector matter, since at the others the product of the cosines is negative. And two consecutive ones cannot both be sharp. Otherwise their difference would be a sharp even resonance near the first one, and then $a$ is so close to a multiple of an integer vector that the bound can be proved directly.
+
+\emph{Theorem~\ref{thm:large}.} We replace the regular part by a normal variable. Then $\E\abs{a\cdot x-s}$ exceeds $\sqrt{2/\pi}$ times the norm by a multiple of~$\beta$, the normalized sum of the fourth powers of the large coefficients. The replacement costs an error of the order of~$\delta^2$. If $\beta$ is so small that the gain does not pay for this, then either all coefficients are small, and Theorem~\ref{thm:cut} applies, or the regular part has so many tiny entries that the first resonance comes very late.
+
+\step{Notation}
+We write $\abs v$ for the Euclidean norm, $\kappa=\sqrt{2/\pi}$, and $W(a)=\sum_i(\E\sgn(a\cdot x)x_i)^2$. For a function $f$ on a finite probability space of sign vectors $X$, the vector $\chi(f)=\E f(X)X$ contains all its correlations. If $u$ is a vector with $\abs u=1$, then $\abs{\chi(f)}\ge\E f(X)\,u\cdot X$. We use this inequality, and its version $\abs{\chi(f)}^2\ge\sum_q(\E f\,u_q\cdot X)^2$ for orthonormal vectors $u_q$, without further mention. A \emph{pair} is a vector $\pm e_i\pm e_j$ with $i\ne j$. The numbers $p_n$ are extended from even $n$ to real $n>0$ by
+\begin{equation}\label{eq:pn}
+ p_n=\frac2\pi\int_0^{\pi/2}\cos^ny\,dy,\qquad p_{n+2}=\frac{n+1}{n+2}\,p_n .
+\end{equation}
+We often use Szarek's inequality~\cite{Sz}
+\begin{equation}\label{eq:sz}
+ \E\abs{v\cdot x}\ge\frac{\abs v}{\sqrt2},
+\end{equation}
+which has been formalized as a part of~\cite{P1}, and the formula $\abs y=\frac2\pi\int_0^\infty(1-\cos ty)t^{-2}dt$, which gives
+\begin{equation}\label{eq:int}
+ \E\abs{v\cdot x}=\frac2\pi\int_0^\infty\Bigl(1-\prod_i\cos(tv_i)\Bigr)\frac{dt}{t^2},\qquad
+ \kappa=\frac2\pi\int_0^\infty\bigl(1-e^{-t^2/2}\bigr)\frac{dt}{t^2}.
+\end{equation}

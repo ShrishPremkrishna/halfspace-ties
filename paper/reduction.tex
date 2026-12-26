@@ -1,0 +1,44 @@
+\section{Reduction to bounded dimension}\label{sec:red}
+
+We prove Theorem~\ref{thm:red}. The plan is that of~\cite[Section~6]{DDS}: a head with a truncated or regular tail, and a regular tail replaced by equal coefficients. Let $q=\lceil1/c\rceil$ and $r=10^{40}(q+1)$, so that $n(c)=16r^{20}+r^8+1$. The second statement follows from the first one. Indeed, as in Section~\ref{sec:slice}, we may assume that there are no ties, and then $W^{\le1}(f)=W(a^*)$ with $a^*=(-s,a)$.
+
+Let $a$ be a unit vector in any dimension with $a\cdot x\ne0$ on the cube, and let $\beta=\sum a_i^4$. If $\max\abs{a_i}\le10^{-9}$, then Theorem~\ref{thm:cut} gives the surplus $10^{-7}\beta$. So we assume that $\max\abs{a_i}>10^{-9}$ and hence $\beta>10^{-36}$. We shall find a vector $a'$ in dimension at most $n(c)-1$ with
+\begin{equation}\label{eq:loss2}
+ W(a)\ge W^*(a')-\frac{82}r,\qquad\sum_ia_i'^4\ge\beta-\frac1r,
+\end{equation}
+where $\abs{a'}\le1$ and $W^*(a')=W((a',\varepsilon))$ for all sufficiently small $\varepsilon>0$. The additional coordinate breaks the ties of~$a'$. Its own correlation is $\Pr(a'\cdot x=0)$, and its square is a part of~$W^*(a')$. The vector $(a',\varepsilon)$, after normalization, satisfies the assumption~\eqref{eq:hyp}. So
+\[
+ W(a)\ge\frac2\pi+c\Bigl(\beta-\frac1r\Bigr)-\frac{82}r\ge\frac2\pi+\frac c2\beta ,
+\]
+because $\frac{82+c}r\le\frac c2\cdot10^{-36}$ by the choice of~$r$.
+
+\step{Head and tail}
+We build a head step by step. At the beginning all coordinates are in the tail. Let $E$ be the square sum of the tail. As long as the tail contains a coordinate with $a_i^2>E/r^8$, we move one such coordinate to the head. We stop if there is none, or after $r^2$ blocks of $16r^{18}$ steps each. So the head has at most $16r^{20}$ coordinates.
+
+If one block leads from the square sum $E$ to~$E'$, then each of its $16r^{18}$ steps removes more than $E'/r^8$, and so $E\ge16r^{10}E'$. This is the usual argument with the critical index of~\cite{Se,DS}; since we need only $r^2$ blocks and an explicit bound, no ordering of the coefficients is necessary.
+
+\step{A long head}
+Suppose that all $r^2$ blocks are completed, and let $E'$ be the square sum of the remaining tail. If $E_1\to E_1'$ is one of the blocks, then its first coordinate satisfies $\abs{a_i}>\sqrt{E_1}/r^4\ge4r\sqrt{E_1'}$. We change the sign $x_i$. This maps the event $\abs{a\cdot x}\le4r\sqrt{E_1'}$ to an event that is disjoint from it, since $a\cdot x$ changes by $2\abs{a_i}$, and which is contained in $\abs{a\cdot x}\le4r\sqrt{E_1}$. So the probability is at most half of that for~$E_1$. After $r^2$ blocks
+\[
+ \Pr\bigl(\abs{a\cdot x}\le4r\sqrt{E'}\bigr)\le2^{-r^2}\le r^{-2} .
+\]
+Let $a'$ be the head. By Chebyshev's inequality the tail is larger than $r\sqrt{E'}$ with probability at most~$r^{-2}$. Outside these two events $a\cdot x$ and $a'\cdot x$ have the same sign. By the Cauchy--Schwarz inequality the vectors of correlations differ by at most a constant times $\frac1r$, and this gives the first inequality in~\eqref{eq:loss2}, with $14$ in place of $82$. The second one holds, since every remaining $a_i^2$ is at most~$E'\le\frac1r$, and so $\sum a_i^4\le\frac1r$ over the tail. If $E'=0$, there is nothing to do.
+
+\step{A regular tail}
+Otherwise the process stops with a tail such that $a_i^2\le E/r^8$ for all its coordinates. If $E=0$, we are done. Let $E>0$. We replace the tail by $r^8$ coordinates $\sqrt E/r^4$. Together with the head this is~$a'$. The dimension is at most $16r^{20}+r^8$, and $\abs{a'}=1$. The second inequality in~\eqref{eq:loss2} holds as before.
+
+For the first one we compare both tails with a normal variable. We divide by $\sqrt E$ and condition on the head. Then we have, for a shift $s$, the functions $\sgn(u\cdot y+s)$, where $u$ is one of the two normalized tails, with $\max\abs{u_i}\le d:=r^{-4}$. With $Q(s)=\E\abs{g+s}$ as in Section~\ref{sec:cut},
+\begin{equation}\label{eq:absQ}
+ \bigl|\E\abs{u\cdot y+s}-Q(s)\bigr|\le3d
+\end{equation}
+by~\cite[Lemma~9.1]{P1}. The mean sign $\E\sgn(u\cdot y+s)$ lies between the difference quotients of $s\mapsto\E\abs{u\cdot y+s}$ to the left and to the right, since this function is convex. We use the step $r^{-2}$ and $\abs{Q''}\le1$, and get
+\begin{equation}\label{eq:signQ}
+ \bigl|\E\sgn(u\cdot y+s)-Q'(s)\bigr|\le\frac7{r^2} ,
+\end{equation}
+for either value on ties. So for the two tails the mean signs, given the head, differ by at most $14/r^2$. By Bessel's inequality the correlations with all bits of the head together, for $a$ and for~$a'$, differ by at most $14/r^2$ in norm. This holds for any number of bits in the head.
+
+For the bits of the tail we use only the component of the vector of correlations in the direction of~$u$. For $a$ this gives a lower bound of the weight, and for $a'$ it is the full vector, because the new coefficients are equal. Given the head, this component is
+\[
+ \E(u\cdot y)\sgn(u\cdot y+s)=\E\abs{u\cdot y+s}-s\,\E\sgn(u\cdot y+s) .
+\]
+For $\abs s\le r$ the bounds~\eqref{eq:absQ} and~\eqref{eq:signQ} show that for the two tails it differs by at most $6r^{-4}+14r^{-1}\le\frac{20}r$. For $\abs s>r$ the sign is constant except with probability at most $r^{-2}$, and both components are at most $\frac2r$ in absolute value. All vectors of correlations have norm at most~$1$. So the squares differ by at most $\frac{28}{r^2}$ for the bits of the head and by at most $\frac{40}r$ for the component along the tail. By~\eqref{eq:signQ} for both values on ties, $\Pr(a'\cdot x=0)\le\frac7{r^2}$. The sum of the losses is less than $\frac{82}r$. This proves~\eqref{eq:loss2} and Theorem~\ref{thm:red}.\qed
