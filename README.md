@@ -4,7 +4,7 @@ Shrish Premkrishna · December 26, 2026
 
 [Paper (PDF)](paper/ties.pdf) · [LaTeX source](paper/ties.tex) · [Lean proof](lean/README.md) · [Each statement and its Lean theorem](claims.md)
 
-A halfspace is a function f(x) = sgn(a·x − s) on the cube {−1, 1}ⁿ, with one fixed sign, 1 or −1, on all ties a·x = s. A conjecture usually attributed to Benjamini, Kalai and Schramm (1999) says that its Fourier weight on degrees 0 and 1, that is (E f)² + ∑ (E f xᵢ)², is always at least 2/π. **The conjecture is open.** We prove it for three classes of halfspaces.
+A halfspace is a function f(x) = sgn(a·x − s) on the cube {−1, 1}ⁿ, with one fixed sign, 1 or −1, on all ties a·x = s. A conjecture usually attributed to Benjamini, Kalai and Schramm (1999) says that its Fourier weight on degrees 0 and 1, that is (E f)² + ∑ (E f xᵢ)², is always at least 2/π. **It was open when this paper was written. [A later paper](https://github.com/ShrishPremkrishna/halfspace-two-over-pi) proves it.** We prove it for three classes of halfspaces.
 
 **Theorem 1.1 (majority).** Choose any nonempty set of bits, each in one of its two orientations. A constant is allowed as one of the bits. If a halfspace agrees with the majority of these bits whenever they have a strict majority, then its weight is larger than 2/π. On ties of the selected bits there is no further restriction on the halfspace.
 
